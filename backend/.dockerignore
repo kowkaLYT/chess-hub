@@ -1,0 +1,16 @@
+# Ігнорування тимчасових і локальних файлів під час збірки Docker-образу бекенду
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+poetry.toml
+tests/
+*.db
+*.sqlite3

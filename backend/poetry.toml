@@ -1,0 +1,3 @@
+# Конфігурація Poetry для локального середовища проєкту
+[virtualenvs]
+in-project = true

@@ -1,0 +1,8 @@
+# Ігнорування локальних залежностей і збірок під час побудови Docker-образу клієнта
+node_modules/
+dist/
+.git/
+.gitignore
+.env
+.env.*
+npm-debug.log*

@@ -28,50 +28,85 @@ Chess Hub – вебзастосунок, призначений для гри �
 
 ## Технологічний стек
 
-Фреймворк: React + TypeScript, збірка Vite  
-Стилізація: CSS Modules  
-Лінтери: ESLint (разом із Prettier), Stylelint  
-Система контролю версій: Git  
-Зберігання репозиторію та організація командної роботи: GitHub  
+- **Frontend:** React 19 + TypeScript, збірка Vite 8, стилізація CSS Modules, лінтери ESLint / Prettier / Stylelint
+- **Backend:** Python 3.14, FastAPI (Async), Uvicorn, Poetry, Ruff, Pytest
+- **Database:** PostgreSQL 16, SQLAlchemy 2.0 (Async), Alembic
+- **Безпека:** JWT (`pyjwt`), хешування паролів Argon2 (`pwdlib`)
+- **Інфраструктура:** Docker, Docker Compose, Nginx (reverse proxy для `/api/` і `/ws/`)
+- **Система контролю версій:** Git, GitHub (Issues, Projects, Pull Requests, Git Branches)
 
 
-Для управління процесом розробки використовуються:
+## Документація
 
-- GitHub Issues – створення та розподіл задач.
-- GitHub Projects – відстеження прогресу виконання задач.
-- Pull Requests – перевірка та інтеграція змін.
-- Git Branches – незалежна робота учасників над окремими задачами.
+Детальна технічна документація проєкту зібрана в директорії [`docs/`](./docs/README.md):
+
+- [Архітектура застосунку та Docker Compose](./docs/architecture.md)
+- [Схема бази даних та міграції Alembic](./docs/database.md)
+- [Специфікація REST API та JWT-автентифікації](./docs/api.md)
+- [Інструкція з локального запуску та розгортання](./docs/deployment.md)
 
 
-## Встановлення та запуск проєкту
+## Швидкий старт через Docker Compose
 
-1. Клонувати репозиторій:
+1. Клонувати репозиторій та перейти в корінь проєкту:
 
-   `git clone [<repository-url>](https://github.com/kowkaLYT/chess-hub)`
+   `git clone https://github.com/kowkaLYT/chess-hub && cd chess-hub`
 
-2. Перейти до директорії проєкту:
-   
-   `cd chess-hub/client`
+2. Створити кореневий файл `.env` на основі шаблону:
 
-3. Встановити залежності:
+   `cp .env.example .env`
+
+3. Зібрати та запустити базу даних, бекенд (з автоматичним застосуванням міграцій Alembic) і фронтенд:
+
+   `docker compose up -d --build`
+
+4. Відкрити сервіси в браузері:
+   - Вебклієнт (Nginx): `http://localhost:3000`
+   - Документація API (Swagger UI): `http://localhost:8000/api/v1/docs`
+   - Перевірка стану бекенду: `http://localhost:8000/health`
+
+
+## Локальний запуск (без Docker)
+
+### Бекенд (`backend/`)
+
+1. Перейти до директорії бекенду та скопіювати конфігурацію:
+
+   `cd backend && cp .env.example .env`
+
+2. Встановити залежності через Poetry:
+
+   `poetry install`
+
+3. Застосувати міграції до локального PostgreSQL:
+
+   `poetry run alembic upgrade head`
+
+4. Запустити API-сервер розробки:
+
+   `poetry run uvicorn app.main:app --reload`
+
+5. Запустити перевірку лінтера та тести:
+
+   `poetry run ruff check .`  
+   `poetry run pytest -v`
+
+### Фронтенд (`client/`)
+
+1. Перейти до директорії клієнта:
+
+   `cd client`
+
+2. Встановити залежності:
 
    `npm install`
 
-4. Запустити сервер розробки:
+3. Запустити сервер розробки (проксі `/api` і `/ws` на порт `8000` вже налаштовано у `vite.config.ts`):
 
    `npm run dev`
 
-5. Відкрити в браузері адресу, зазначену в терміналі.
+4. Виконати перевірку якості коду, типізацію та production-збірку:
 
-6.  Виконати перевірку якості коду за допомогою ESLint:  
-
-    `npm run lint`  
-
-7. Виконати перевірку типізації TypeScript та створити
-   production-збірку проєкту:
-
-   `npm run build`
-   
-8. Запустити локальний перегляд production-збірки:
-
+   `npm run lint`  
+   `npm run build`  
    `npm run preview`
