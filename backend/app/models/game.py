@@ -2,12 +2,24 @@
 
 from __future__ import annotations
 
+import secrets
 from datetime import datetime
 from enum import StrEnum
 from typing import TYPE_CHECKING
 from uuid import UUID
 
-from sqlalchemy import DateTime, ForeignKey, String, Text, Uuid, func
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    Uuid,
+    func,
+    text,
+)
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -19,6 +31,11 @@ if TYPE_CHECKING:
 
 # Початкова шахова позиція у форматі FEN
 INITIAL_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+
+
+def generate_invite_code() -> str:
+    """Генерує короткий URL-безпечний код запрошення до кімнати."""
+    return secrets.token_urlsafe(9)[:12]
 
 
 class GameStatus(StrEnum):
@@ -56,7 +73,7 @@ def _enum_values(enum_cls: type[StrEnum]) -> list[str]:
 
 
 class Game(UUIDPrimaryKeyMixin, Base):
-    """Модель шахової партії між двома гравцями."""
+    """Модель шахової партії та онлайн-кімнати між двома гравцями."""
 
     __tablename__ = "games"
 
@@ -71,6 +88,26 @@ class Game(UUIDPrimaryKeyMixin, Base):
         ForeignKey("users.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
+    )
+    created_by_id: Mapped[UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    invite_code: Mapped[str] = mapped_column(
+        String(16),
+        unique=True,
+        index=True,
+        default=generate_invite_code,
+        nullable=False,
+    )
+    is_public: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        server_default=text("true"),
+        index=True,
+        nullable=False,
     )
     status: Mapped[GameStatus] = mapped_column(
         SAEnum(
@@ -112,11 +149,41 @@ class Game(UUIDPrimaryKeyMixin, Base):
         String(32),
         nullable=True,
     )
+    initial_time_seconds: Mapped[int | None] = mapped_column(
+        Integer,
+        nullable=True,
+    )
+    increment_seconds: Mapped[int] = mapped_column(
+        Integer,
+        default=0,
+        server_default=text("0"),
+        nullable=False,
+    )
+    white_time_left_ms: Mapped[int | None] = mapped_column(
+        BigInteger,
+        nullable=True,
+    )
+    black_time_left_ms: Mapped[int | None] = mapped_column(
+        BigInteger,
+        nullable=True,
+    )
+    draw_offered_by: Mapped[str | None] = mapped_column(
+        String(10),
+        nullable=True,
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=utc_now,
         server_default=func.now(),
         nullable=False,
+    )
+    started_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+    last_move_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
     )
     finished_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
@@ -133,6 +200,11 @@ class Game(UUIDPrimaryKeyMixin, Base):
         "User",
         back_populates="games_as_black",
         foreign_keys=[black_player_id],
+        lazy="select",
+    )
+    created_by: Mapped[User | None] = relationship(
+        "User",
+        foreign_keys=[created_by_id],
         lazy="select",
     )
 

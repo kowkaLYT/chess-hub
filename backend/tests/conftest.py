@@ -11,8 +11,10 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from sqlalchemy.pool import StaticPool
 
 from app.core.database import get_db
+from app.core.dependencies import get_session_factory
 from app.main import app
 from app.models import Base
+from app.modules.games.ws_manager import ws_manager
 
 # За замовчуванням використовуємо швидку асинхронну SQLite БД у пам'яті
 TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL", "sqlite+aiosqlite:///:memory:")
@@ -41,6 +43,8 @@ async def test_engine():
 
     yield engine
 
+    await ws_manager.shutdown()
+
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
 
@@ -62,7 +66,7 @@ async def db_session(test_engine) -> AsyncGenerator[AsyncSession]:
 
 @pytest.fixture
 async def client(test_engine) -> AsyncGenerator[AsyncClient]:
-    """Надає HTTP-клієнт FastAPI з перевизначеною залежністю get_db."""
+    """Надає HTTP-клієнт FastAPI з перевизначеними get_db та get_session_factory."""
     session_factory = async_sessionmaker(
         bind=test_engine,
         class_=AsyncSession,
@@ -79,6 +83,7 @@ async def client(test_engine) -> AsyncGenerator[AsyncClient]:
                 raise
 
     app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_session_factory] = lambda: session_factory
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://testserver") as async_client:
         yield async_client

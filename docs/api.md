@@ -119,13 +119,93 @@
 
 ---
 
-## 5. Типові коди помилок
+## 5. Кімнати, лобі та стан онлайн-партії (`/api/v1/games`)
+
+| Метод і шлях | Авторизація | Код успіху | Опис |
+| --- | --- | --- | --- |
+| `POST /api/v1/games` | Bearer | `201` | Створення нової кімнати (`time_control`, `color`, `is_public`) |
+| `GET /api/v1/games/lobby` | Ні | `200` | Пагінований список відкритих публічних кімнат (`waiting`) |
+| `POST /api/v1/games/join/{invite_code}` | Bearer | `200` | Приєднання до кімнати за кодом запрошення |
+| `POST /api/v1/games/{game_id}/join` | Bearer | `200` | Приєднання до кімнати за UUID партії |
+| `GET /api/v1/games/{game_id}` | Ні | `200` | Поточний стан партії (FEN, PGN, ходи, перераховані таймери) |
+| `DELETE /api/v1/games/{game_id}` | Bearer | `204` | Скасування очікуючої кімнати її творцем |
+
+### Створення кімнати (`POST /api/v1/games`)
+```json
+{
+  "time_control": "5+0",
+  "color": "random",
+  "is_public": true
+}
+```
+- `time_control`: формат `"M+I"` (`M` від `1` до `180` хвилин, `I` від `0` до `60` секунд), `"unlimited"` або `null`.
+- `color`: `"white"`, `"black"` або `"random"`.
+- `is_public`: `true` (відображається в лобі) або `false` (приватна кімната лише за `invite_code`).
+
+### Приклад відповіді `GameStateResponse` (`201` / `200`)
+```json
+{
+  "id": "c7a6b312-90f1-4a7d-8f95-1b3a1c5e7d90",
+  "invite_code": "AbCdEf123456",
+  "invite_path": "/api/v1/games/join/AbCdEf123456",
+  "is_public": true,
+  "status": "active",
+  "white_player": { "id": "550e8400-e29b-41d4-a716-446655440000", "username": "HostPlayer" },
+  "black_player": { "id": "9a1c3f44-2d1b-4444-99aa-0123456789ab", "username": "GuestPlayer" },
+  "created_by_id": "550e8400-e29b-41d4-a716-446655440000",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "pgn": "",
+  "moves_san": [],
+  "last_move_san": null,
+  "last_move_uci": null,
+  "turn": "white",
+  "is_check": false,
+  "time_control": "5+0",
+  "initial_time_seconds": 300,
+  "increment_seconds": 0,
+  "white_time_left_ms": 300000,
+  "black_time_left_ms": 300000,
+  "draw_offered_by": null,
+  "result": null,
+  "termination_reason": null,
+  "created_at": "2026-12-08T19:00:00Z",
+  "started_at": "2026-12-08T19:00:15Z",
+  "last_move_at": "2026-12-08T19:00:15Z",
+  "finished_at": null,
+  "server_time": "2026-12-08T19:00:15Z"
+}
+```
+
+### Приклад відповіді `GET /api/v1/games/lobby` (`200 OK`)
+```json
+{
+  "items": [
+    {
+      "id": "c7a6b312-90f1-4a7d-8f95-1b3a1c5e7d90",
+      "invite_code": "AbCdEf123456",
+      "creator": { "id": "550e8400-e29b-41d4-a716-446655440000", "username": "HostPlayer" },
+      "available_color": "black",
+      "time_control": "5+0",
+      "initial_time_seconds": 300,
+      "increment_seconds": 0,
+      "created_at": "2026-12-08T19:00:00Z"
+    }
+  ],
+  "total": 1,
+  "limit": 20,
+  "offset": 0
+}
+```
+
+---
+
+## 6. Типові коди помилок
 
 | Код | Ситуація |
 | --- | --- |
-| `400 Bad Request` | Невірний поточний пароль під час зміни або новий пароль збігається зі старим |
+| `400 Bad Request` | Невірний поточний пароль, новий пароль збігається зі старим, спроба приєднатися до власної партії |
 | `401 Unauthorized` | Відсутній, прострочений, некоректний або невідповідний за типом JWT-токен; невірний логін/пароль |
-| `403 Forbidden` | Акаунт користувача деактивовано |
-| `404 Not Found` | Користувача не знайдено або акаунт деактивовано (для публічних ендпоінтів) |
-| `409 Conflict` | Email або username вже зайняті іншим користувачем |
-| `422 Unprocessable Entity` | Помилка валідації вхідних даних (Pydantic) |
+| `403 Forbidden` | Акаунт користувача деактивовано або спроба скасувати чужу кімнату |
+| `404 Not Found` | Користувача, партію або код запрошення не знайдено |
+| `409 Conflict` | Email/username зайняті; кімната вже заповнена, активна чи завершена |
+| `422 Unprocessable Entity` | Помилка валідації вхідних даних (Pydantic, зокрема формат `time_control`) |

@@ -9,13 +9,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.database import engine
 from app.core.exceptions import register_exception_handlers
-from app.routers import api_v1_router, health_router
+from app.modules.games.ws_manager import ws_manager
+from app.routers import api_v1_router, health_router, ws_router
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncGenerator[None]:
-    """Керує життєвим циклом застосунку та коректно закриває пул з'єднань БД."""
+    """Керує життєвим циклом застосунку та зупиняє фонові таймери і пул БД."""
     yield
+    await ws_manager.shutdown()
     await engine.dispose()
 
 
@@ -43,6 +45,7 @@ def create_app() -> FastAPI:
 
     application.include_router(health_router)
     application.include_router(api_v1_router, prefix=settings.API_V1_PREFIX)
+    application.include_router(ws_router)
 
     return application
 
