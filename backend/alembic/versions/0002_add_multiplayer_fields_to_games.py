@@ -1,6 +1,6 @@
 """Додавання полів мультиплеєра, лобі, таймерів та пропозиції нічиєї до таблиці games.
 
-Ідентифікатор ревізії: 0002_add_multiplayer_fields_to_games
+Ідентифікатор ревізії: 0002_multiplayer_games
 Батьківська ревізія: 0001_initial_users_and_games
 Дата створення: 2026-12-08 21:20:00
 """
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 from alembic import op
 
 # Ідентифікатори ревізії, які використовує Alembic
-revision: str = "0002_add_multiplayer_fields_to_games"
+revision: str = "0002_multiplayer_games"
 down_revision: str | Sequence[str] | None = "0001_initial_users_and_games"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None

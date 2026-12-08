@@ -63,7 +63,7 @@
 
 Актуальний ланцюжок міграцій:
 1. `0001_initial_users_and_games` — базові таблиці `users`, `games`, індекси та Enum-типи.
-2. `0002_add_multiplayer_fields_to_games` — поля кімнат (`created_by_id`, `invite_code`, `is_public`), таймерів (`initial_time_seconds`, `increment_seconds`, `white_time_left_ms`, `black_time_left_ms`, `started_at`, `last_move_at`) та `draw_offered_by`.
+2. `0002_multiplayer_games` — поля кімнат (`created_by_id`, `invite_code`, `is_public`), таймерів (`initial_time_seconds`, `increment_seconds`, `white_time_left_ms`, `black_time_left_ms`, `started_at`, `last_move_at`) та `draw_offered_by`.
 
 Усі команди виконуються з директорії `backend/`:
 
