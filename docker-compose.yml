@@ -1,0 +1,82 @@
+# Оркестрація сервісів Chess Hub: PostgreSQL, FastAPI-бекенд та Nginx-клієнт
+
+services:
+  # База даних PostgreSQL
+  db:
+    image: postgres:16-alpine
+    container_name: chess-hub-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-chess_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chess_password}
+      POSTGRES_DB: ${POSTGRES_DB:-chess_hub}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chess_user} -d ${POSTGRES_DB:-chess_hub}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - chess-hub-network
+
+  # Асинхронний бекенд на FastAPI
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: chess-hub-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_NAME: ${APP_NAME:-Chess Hub API}
+      APP_VERSION: ${APP_VERSION:-0.2.0}
+      DEBUG: ${DEBUG:-false}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-chess_user}:${POSTGRES_PASSWORD:-chess_password}@db:5432/${POSTGRES_DB:-chess_hub}
+      SECRET_KEY: ${SECRET_KEY:-change-me-to-a-strong-random-secret-key-at-least-32-chars}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
+      CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:3000","http://localhost:5173"]}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - chess-hub-network
+
+  # Фронтенд React + Nginx reverse proxy
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      target: production
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api/v1}
+    container_name: chess-hub-client
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${CLIENT_PORT:-3000}:80"
+    networks:
+      - chess-hub-network
+
+volumes:
+  # Постійне сховище даних PostgreSQL
+  postgres_data:
+
+networks:
+  # Ізольована мережа взаємодії сервісів Chess Hub
+  chess-hub-network:
+    driver: bridge
