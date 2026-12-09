@@ -7,6 +7,7 @@ from app.models.game import (
     GameResult,
     GameStatus,
     TerminationReason,
+    generate_invite_code,
 )
 from app.models.user import User
 
@@ -18,4 +19,5 @@ __all__ = [
     "INITIAL_FEN",
     "TerminationReason",
     "User",
+    "generate_invite_code",
 ]
