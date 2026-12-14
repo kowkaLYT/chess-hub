@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "./Home.module.css";
 
 interface HomeProps {
@@ -11,33 +12,7 @@ export default function Home({
 
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
-        <div className={styles.headerContent}>
-          <a href="/" className={styles.brand}>
-            <span className={styles.logo}>♞</span>
-            Chess Hub
-          </a>
-
-          <a href={profilePath} className={styles.loginButton}>
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
-            </svg>
-
-            {isAuthenticated ? "Профіль" : "Увійти"}
-          </a>
-        </div>
-      </header>
-
-      <main className={styles.container}>
+      <div className={styles.container}>
         <div className={styles.heading}>
           <span className={styles.label}>CHESS HUB</span>
           <h1>Головна</h1>
@@ -47,7 +22,7 @@ export default function Home({
           className={styles.cards}
           aria-label="Режими гри"
         >
-          <a href="/local" className={styles.card}>
+          <Link to="/local" className={styles.card}>
             <div className={styles.illustration}>
               <div className={styles.chessboard} />
 
@@ -75,9 +50,9 @@ export default function Home({
                 <span aria-hidden="true">→</span>
               </span>
             </div>
-          </a>
+          </Link>
 
-          <a href="/lobby" className={styles.card}>
+          <Link to="/lobby" className={styles.card}>
             <div className={styles.illustration}>
               <svg
                 className={styles.globe}
@@ -128,10 +103,10 @@ export default function Home({
                 <span aria-hidden="true">→</span>
               </span>
             </div>
-          </a>
+          </Link>
         </section>
 
-        <a href={profilePath} className={styles.profileCard}>
+        <Link to={profilePath} className={styles.profileCard}>
           <div className={styles.profileIcon}>
             <svg
               width="28"
@@ -155,8 +130,8 @@ export default function Home({
           <span className={styles.arrow} aria-hidden="true">
             →
           </span>
-        </a>
-      </main>
+        </Link>
+      </div>
     </div>
   );
 }

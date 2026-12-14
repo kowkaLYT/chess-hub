@@ -2,17 +2,17 @@
   box-sizing: border-box;
   width: 100%;
   padding: 26px;
-  border: 1px solid #dce4dd;
+  border: 1px solid var(--color-border);
   border-radius: 20px;
-  background: #fff;
-  color: #182f2a;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+  font-family: var(--sans);
   text-align: left;
 }
 
 .title {
   margin: 0 0 24px;
-  color: #182f2a;
+  color: var(--color-text-strong);
   font-size: 22px;
   font-weight: 700;
 }
@@ -28,7 +28,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 20px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .item span {
@@ -42,23 +42,23 @@
 }
 
 .total {
-  background: #f6f7f3;
-  color: #182f2a;
+  background: var(--color-surface-muted);
+  color: var(--color-text-strong);
 }
 
 .wins {
-  background: #e5f2e9;
-  color: #165843;
+  background: var(--color-mint);
+  color: var(--color-primary);
 }
 
 .losses {
-  background: #faf0ed;
-  color: #a75050;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
 }
 
 .draws {
-  background: #f0f2f1;
-  color: #60716b;
+  background: var(--color-neutral-bg);
+  color: var(--color-text);
 }
 
 .rate {
@@ -72,7 +72,7 @@
 }
 
 .rate strong {
-  color: #165843;
+  color: var(--color-primary);
   font-size: 24px;
 }
 
@@ -82,19 +82,19 @@
   width: 100%;
   height: 14px;
   border-radius: 20px;
-  background: #edf0ed;
+  background: var(--color-neutral-bg);
 }
 
 .winBar {
-  background: #165843;
+  background: var(--color-primary);
 }
 
 .lossBar {
-  background: #b87878;
+  background: var(--color-danger);
 }
 
 .drawBar {
-  background: #b9c5be;
+  background: var(--color-text);
 }
 
 .legend {
@@ -108,7 +108,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #60716b;
+  color: var(--color-text);
   font-size: 13px;
 }
 
@@ -122,7 +122,7 @@
 
 .empty {
   margin: 20px 0 0;
-  color: #60716b;
+  color: var(--color-text);
   font-size: 14px;
   text-align: center;
 }

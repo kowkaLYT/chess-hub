@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import UserStatsCard from "../../components/UserStatsCard/UserStatsCard";
 import GameHistoryList from "../../components/GameHistoryList/GameHistoryList";
 
@@ -35,20 +36,7 @@ export default function Profile({
 }: ProfileProps) {
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
-        <div className={styles.headerContent}>
-          <a href="/" className={styles.logo}>
-            <span aria-hidden="true">♞</span>
-            CHESS HUB
-          </a>
-
-          <a href="/" className={styles.homeLink}>
-            Головна
-          </a>
-        </div>
-      </header>
-
-      <main className={styles.container}>
+      <div className={styles.container}>
         <h1 className={styles.title}>
           {isOwnProfile ? "Мій профіль" : "Профіль гравця"}
         </h1>
@@ -60,10 +48,12 @@ export default function Profile({
         ) : error || !user ? (
           <div className={styles.message} role="alert">
             <h2>Не вдалося відкрити профіль</h2>
+
             <p>{error ?? "Користувача не знайдено."}</p>
-            <a href="/" className={styles.returnLink}>
+
+            <Link to="/" className={styles.returnLink}>
               Повернутися на головну
-            </a>
+            </Link>
           </div>
         ) : (
           <>
@@ -109,16 +99,22 @@ export default function Profile({
 
             {stats && <UserStatsCard stats={stats} />}
 
-            {history && (
+            {history ? (
               <GameHistoryList
                 history={history}
                 onPageChange={onPageChange}
                 isLoading={isHistoryLoading}
               />
+            ) : (
+              isHistoryLoading && (
+                <div className={styles.message} role="status">
+                  Завантаження історії партій...
+                </div>
+              )
             )}
           </>
         )}
-      </main>
+      </div>
     </div>
   );
 }

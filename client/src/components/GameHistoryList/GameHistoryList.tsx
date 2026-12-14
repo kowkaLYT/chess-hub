@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import type {
   GameOutcome,
   TerminationReason,
@@ -55,7 +57,9 @@ export default function GameHistoryList({
       </div>
 
       {isLoading && (
-        <p className={styles.empty}>Завантаження...</p>
+        <p className={styles.empty} role="status">
+          Завантаження...
+        </p>
       )}
 
       {!isLoading && items.length === 0 && (
@@ -76,20 +80,18 @@ export default function GameHistoryList({
                     ? "Білі"
                     : "Чорні"
                 }
-                aria-label={
-                  game.player_color === "white"
-                    ? "Білі"
-                    : "Чорні"
-                }
+                aria-hidden="true"
               >
                 {game.player_color === "white" ? "♙" : "♟"}
               </div>
 
               <div className={styles.opponent}>
                 {game.opponent_id ? (
-                  <a href={`/users/${game.opponent_id}`}>
+                  <Link
+                    to={`/users/${encodeURIComponent(game.opponent_id)}`}
+                  >
                     {game.opponent_username ?? "Гравець"}
-                  </a>
+                  </Link>
                 ) : (
                   <span>Видалений гравець</span>
                 )}
@@ -105,7 +107,7 @@ export default function GameHistoryList({
             <div className={styles.details}>
               <span>
                 {game.termination_reason
-                  ? reasonLabels[game.termination_reason]
+                  ? reasonLabels[game.termination_reason] ?? "—"
                   : "—"}
               </span>
 

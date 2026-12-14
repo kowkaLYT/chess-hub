@@ -1,10 +1,8 @@
 .page {
   box-sizing: border-box;
   width: 100%;
-  min-height: 100vh;
-  background: #f6f7f3;
-  color: #182f2a;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--color-text-strong);
+  font-family: var(--sans);
   text-align: left;
 }
 
@@ -16,26 +14,25 @@
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
-  padding: 40px 24px;
 }
 
 .title {
   margin: 0;
-  color: #182f2a;
+  color: var(--color-text-strong);
   font-size: 32px;
   font-weight: 700;
 }
 
 .card {
   padding: 28px;
-  border: 1px solid #dce4dd;
+  border: 1px solid var(--color-border);
   border-radius: 20px;
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .card h2 {
   margin: 0 0 24px;
-  color: #182f2a;
+  color: var(--color-text-strong);
   font-size: 22px;
 }
 
@@ -49,7 +46,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  color: #182f2a;
+  color: var(--color-text-strong);
   font-size: 14px;
   font-weight: 600;
 }
@@ -59,10 +56,10 @@
   width: 100%;
   min-width: 0;
   padding: 13px 14px;
-  border: 1px solid #dce4dd;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
-  background: #f9faf8;
-  color: #182f2a;
+  background: var(--color-surface-muted);
+  color: var(--color-text-strong);
   font-family: inherit;
   font-size: 15px;
   font-weight: 400;
@@ -72,13 +69,15 @@
 }
 
 .field input::placeholder {
-  color: #84928b;
+  color: var(--color-text);
+  opacity: 0.7;
 }
 
 .field input:focus {
-  border-color: #165843;
-  outline: 2px solid #c9dfd0;
-  background: #fff;
+  border-color: var(--color-primary);
+  outline: none;
+  background: var(--color-surface);
+  box-shadow: var(--focus-ring);
 }
 
 .field input:disabled {
@@ -114,25 +113,25 @@
   align-self: flex-start;
   padding: 8px 0;
   background: transparent;
-  color: #165843;
+  color: var(--color-primary);
 }
 
 .primaryButton {
-  border-color: #165843;
-  background: #165843;
-  color: #fff;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
 }
 
 .cancelButton {
-  border-color: #dce4dd;
-  background: #f6f7f3;
-  color: #182f2a;
+  border-color: var(--color-border);
+  background: var(--color-surface-muted);
+  color: var(--color-text-strong);
 }
 
 .dangerButton {
-  border-color: #a75050;
-  background: #fff;
-  color: #a75050;
+  border-color: var(--color-danger);
+  background: var(--color-surface);
+  color: var(--color-danger);
 }
 
 .backButton:disabled,
@@ -147,7 +146,7 @@
 .primaryButton:focus-visible,
 .cancelButton:focus-visible,
 .dangerButton:focus-visible {
-  outline: 2px solid #165843;
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
@@ -156,16 +155,16 @@
 }
 
 .primaryButton:hover:not(:disabled) {
-  border-color: #103e30;
-  background: #103e30;
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
 }
 
 .cancelButton:hover:not(:disabled) {
-  background: #e5f2e9;
+  background: var(--color-mint);
 }
 
 .dangerButton:hover:not(:disabled) {
-  background: #a75050;
+  background: var(--color-danger);
   color: #fff;
 }
 
@@ -173,31 +172,31 @@
 .error {
   margin: 0;
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
 }
 
 .success {
-  background: #e5f2e9;
-  color: #165843;
+  background: var(--color-mint);
+  color: var(--color-primary);
 }
 
 .error {
-  background: #faf0ed;
-  color: #a75050;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
 }
 
 .dangerCard {
-  border-color: #e6c9c9;
+  border-color: var(--color-danger-border);
 }
 
 .dangerCard h2 {
-  color: #a75050;
+  color: var(--color-danger);
 }
 
 .description {
   margin: 0 0 24px;
-  color: #60716b;
+  color: var(--color-text);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -208,21 +207,21 @@
   max-width: 460px;
   max-height: calc(100% - 32px);
   padding: 28px;
-  border: 1px solid #dce4dd;
+  border: 1px solid var(--color-border);
   border-radius: 20px;
-  background: #fff;
-  color: #182f2a;
+  background: var(--color-surface);
+  color: var(--color-text-strong);
   font-family: inherit;
   text-align: left;
 }
 
 .dialog::backdrop {
-  background: rgb(24 47 42 / 50%);
+  background: rgb(0 0 0 / 50%);
 }
 
 .dialog h2 {
   margin: 0 0 16px;
-  color: #182f2a;
+  color: var(--color-text-strong);
   font-size: 22px;
 }
 
@@ -233,7 +232,6 @@
 @media (width <= 768px) {
   .container {
     gap: 20px;
-    padding: 24px 16px;
   }
 
   .title {
@@ -248,7 +246,6 @@
 @media (width <= 480px) {
   .container {
     gap: 16px;
-    padding: 20px 12px;
   }
 
   .title {

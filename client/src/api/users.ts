@@ -1,3 +1,4 @@
+import { apiRequest } from "./client";
 import type {
   UserPublicResponse,
   UserMeResponse,
@@ -7,116 +8,85 @@ import type {
   PaginatedGameHistoryResponse,
 } from "../types/users";
 
-type ApiRequest = <T>(
-  path: string,
-  options?: RequestInit,
-) => Promise<T>;
+export const usersApi = {
+  getMe(): Promise<UserMeResponse> {
+    return apiRequest<UserMeResponse>("/users/me");
+  },
 
-export function createUsersApi(request: ApiRequest) {
-  return {
-    // Отримання власного профілю
-    getMe(): Promise<UserMeResponse> {
-      return request<UserMeResponse>("/users/me");
-    },
+  updateMe(data: UserUpdateRequest): Promise<UserMeResponse> {
+    return apiRequest<UserMeResponse>("/users/me", {
+      method: "PATCH",
+      body: data,
+    });
+  },
 
-    // Оновлення особистих даних
-    updateMe(
-      data: UserUpdateRequest,
-    ): Promise<UserMeResponse> {
-      return request<UserMeResponse>("/users/me", {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-    },
+  changePassword(data: ChangePasswordRequest): Promise<void> {
+    return apiRequest<void>("/users/me/password", {
+      method: "PUT",
+      body: data,
+    });
+  },
 
-    // Зміна пароля
-    changePassword(
-      data: ChangePasswordRequest,
-    ): Promise<void> {
-      return request<void>("/users/me/password", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-    },
+  deactivateMe(): Promise<void> {
+    return apiRequest<void>("/users/me", {
+      method: "DELETE",
+    });
+  },
 
-    // Деактивація власного акаунта
-    deactivateMe(): Promise<void> {
-      return request<void>("/users/me", {
-        method: "DELETE",
-      });
-    },
+  getUserById(userId: string): Promise<UserPublicResponse> {
+    return apiRequest<UserPublicResponse>(
+      `/users/${encodeURIComponent(userId)}`,
+      { auth: false },
+    );
+  },
 
-    // Отримання публічного профілю за ID
-    getUserById(
-      userId: string,
-    ): Promise<UserPublicResponse> {
-      return request<UserPublicResponse>(
-        `/users/${encodeURIComponent(userId)}`,
-      );
-    },
+  getUserByUsername(username: string): Promise<UserPublicResponse> {
+    return apiRequest<UserPublicResponse>(
+      `/users/by-username/${encodeURIComponent(username)}`,
+      { auth: false },
+    );
+  },
 
-    // Отримання профілю за іменем користувача
-    getUserByUsername(
-      username: string,
-    ): Promise<UserPublicResponse> {
-      return request<UserPublicResponse>(
-        `/users/by-username/${encodeURIComponent(username)}`,
-      );
-    },
+  getMyStats(): Promise<UserStatsResponse> {
+    return apiRequest<UserStatsResponse>("/users/me/stats");
+  },
 
-    // Отримання власної статистики
-    getMyStats(): Promise<UserStatsResponse> {
-      return request<UserStatsResponse>(
-        "/users/me/stats",
-      );
-    },
+  getUserStats(userId: string): Promise<UserStatsResponse> {
+    return apiRequest<UserStatsResponse>(
+      `/users/${encodeURIComponent(userId)}/stats`,
+      { auth: false },
+    );
+  },
 
-    // Отримання статистики іншого гравця
-    getUserStats(
-      userId: string,
-    ): Promise<UserStatsResponse> {
-      return request<UserStatsResponse>(
-        `/users/${encodeURIComponent(userId)}/stats`,
-      );
-    },
+  getMyGames(
+    limit = 10,
+    offset = 0,
+  ): Promise<PaginatedGameHistoryResponse> {
+    const params = new URLSearchParams({
+      limit: String(limit),
+      offset: String(offset),
+    });
 
-    // Отримання власної історії партій
-    getMyGames(
-      limit = 10,
-      offset = 0,
-    ): Promise<PaginatedGameHistoryResponse> {
-      const params = new URLSearchParams({
-        limit: String(limit),
-        offset: String(offset),
-      });
+    return apiRequest<PaginatedGameHistoryResponse>(
+      `/users/me/games?${params.toString()}`,
+    );
+  },
 
-      return request<PaginatedGameHistoryResponse>(
-        `/users/me/games?${params.toString()}`,
-      );
-    },
+  getUserGames(
+    userId: string,
+    limit = 10,
+    offset = 0,
+  ): Promise<PaginatedGameHistoryResponse> {
+    const params = new URLSearchParams({
+      limit: String(limit),
+      offset: String(offset),
+    });
 
-    // Отримання історії партій іншого гравця
-    getUserGames(
-      userId: string,
-      limit = 10,
-      offset = 0,
-    ): Promise<PaginatedGameHistoryResponse> {
-      const params = new URLSearchParams({
-        limit: String(limit),
-        offset: String(offset),
-      });
+    return apiRequest<PaginatedGameHistoryResponse>(
+      `/users/${encodeURIComponent(userId)}/games?${params.toString()}`,
+      { auth: false },
+    );
+  },
+};
 
-      return request<PaginatedGameHistoryResponse>(
-        `/users/${encodeURIComponent(userId)}/games?${params.toString()}`,
-      );
-    },
-  };
-}
-
-export type UsersApi = ReturnType<typeof createUsersApi>;
+export type UsersApi = typeof usersApi;
