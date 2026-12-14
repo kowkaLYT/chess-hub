@@ -62,15 +62,32 @@ export default function AccountSettings({
 
   async function handleUpdate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isBusy) return;
     setProfileMessage(null);
 
     const trimmedUsername = username.trim();
-    const trimmedEmail = email.trim();
+    const trimmedEmail = email.trim().toLowerCase();
 
     if (!trimmedUsername || !trimmedEmail) {
       setProfileMessage({
         type: "error",
         text: "Заповніть усі поля.",
+      });
+      return;
+    }
+
+    if (!/^[A-Za-z0-9_-]{3,32}$/.test(trimmedUsername)) {
+      setProfileMessage({
+        type: "error",
+        text: "Ім’я користувача: 3–32 символи, латинські літери, цифри, _ або -.",
+      });
+      return;
+    }
+
+    if (trimmedEmail.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setProfileMessage({
+        type: "error",
+        text: "Введіть коректну електронну пошту (до 255 символів).",
       });
       return;
     }
@@ -119,6 +136,7 @@ export default function AccountSettings({
     event: FormEvent<HTMLFormElement>,
   ) {
     event.preventDefault();
+    if (isBusy) return;
     setPasswordMessage(null);
 
     if (!currentPassword || !newPassword || !confirmPassword) {
@@ -129,10 +147,18 @@ export default function AccountSettings({
       return;
     }
 
-    if (newPassword.length < 8) {
+    if ([...newPassword].length < 8 || [...newPassword].length > 128 || [...currentPassword].length > 128) {
       setPasswordMessage({
         type: "error",
-        text: "Новий пароль має містити щонайменше 8 символів.",
+        text: "Новий пароль має містити 8–128 символів, поточний — до 128.",
+      });
+      return;
+    }
+
+    if (!/\p{L}/u.test(newPassword) || !/\p{Nd}/u.test(newPassword)) {
+      setPasswordMessage({
+        type: "error",
+        text: "Новий пароль має містити щонайменше одну літеру та одну цифру.",
       });
       return;
     }
@@ -180,6 +206,7 @@ export default function AccountSettings({
   }
 
   async function handleDeactivate() {
+    if (isBusy) return;
     setDeleteMessage(null);
     setIsDeleting(true);
 
@@ -221,6 +248,7 @@ export default function AccountSettings({
           <form
             className={styles.form}
             onSubmit={handleUpdate}
+            noValidate
           >
             <label className={styles.field}>
               Ім&apos;я користувача
@@ -285,6 +313,7 @@ export default function AccountSettings({
           <form
             className={styles.form}
             onSubmit={handlePassword}
+            noValidate
           >
             <label className={styles.field}>
               Поточний пароль

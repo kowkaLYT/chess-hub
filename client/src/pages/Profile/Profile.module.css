@@ -276,3 +276,37 @@
     transition: none;
   }
 }
+
+.historyError {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 16px auto;
+  padding: 24px;
+  color: #a75050;
+  text-align: center;
+}
+
+.historyError p {
+  margin: 0;
+}
+
+.historyError button {
+  padding: 10px 20px;
+  border: 1px solid #165843;
+  border-radius: 10px;
+  background: #165843;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.historyError button:hover {
+  background: #144b3c;
+}
+
+.historyError button:focus-visible {
+  outline: 2px solid #165843;
+  outline-offset: 3px;
+}
