@@ -1,0 +1,276 @@
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 26px;
+  border: 1px solid #dce4dd;
+  border-radius: 20px;
+  background: #fff;
+  color: #182f2a;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  text-align: left;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.header h2 {
+  margin: 0;
+  color: #182f2a;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.header span {
+  color: #60716b;
+  font-size: 14px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 140px;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid #dce4dd;
+  border-radius: 12px;
+  background: #fff;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.game:hover,
+.game:focus-within {
+  border-color: #8bb6a1;
+  background: #f0f7f2;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.piece {
+  display: grid;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 10px;
+  background: #e5f2e9;
+  color: #165843;
+  font-size: 32px;
+}
+
+.opponent {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.opponent a,
+.opponent span {
+  color: #182f2a;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.opponent a:hover {
+  color: #165843;
+  text-decoration: underline;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.opponent small,
+.details small {
+  color: #60716b;
+  font-size: 13px;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.win {
+  background: #e5f2e9;
+  color: #165843;
+}
+
+.loss {
+  background: #faf0ed;
+  color: #a75050;
+}
+
+.draw,
+.unknown {
+  background: #f0f2f1;
+  color: #60716b;
+}
+
+.result time {
+  color: #60716b;
+  font-size: 12px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.pagination button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #dce4dd;
+  border-radius: 9px;
+  background: #e5f2e9;
+  color: #165843;
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  color: #165843;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pagination button:focus-visible,
+.opponent a:focus-visible {
+  outline: 2px solid #165843;
+  outline-offset: 3px;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #165843;
+  color: #fff;
+}
+
+.empty {
+  padding: 30px 12px;
+  color: #60716b;
+  font-size: 14px;
+  text-align: center;
+}
+
+.empty span {
+  color: #8bb6a1;
+  font-size: 48px;
+}
+
+@media (width <= 768px) {
+  .card {
+    padding: 20px;
+  }
+
+  .game {
+    gap: 12px;
+  }
+}
+
+@media (width <= 600px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .details {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    padding-top: 10px;
+    border-top: 1px solid #dce4dd;
+  }
+}
+
+@media (width <= 480px) {
+  .card {
+    padding: 16px;
+  }
+
+  .header h2 {
+    font-size: 20px;
+  }
+
+  .header span {
+    font-size: 12px;
+  }
+
+  .game {
+    padding: 12px;
+  }
+
+  .piece {
+    width: 36px;
+    height: 36px;
+    font-size: 26px;
+  }
+
+  .player {
+    gap: 8px;
+  }
+
+  .opponent a,
+  .opponent span {
+    font-size: 13px;
+  }
+
+  .badge {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game,
+  .pagination button {
+    transition: none;
+  }
+}

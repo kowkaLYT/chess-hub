@@ -1,0 +1,164 @@
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 26px;
+  border: 1px solid #dce4dd;
+  border-radius: 20px;
+  background: #fff;
+  color: #182f2a;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  text-align: left;
+}
+
+.title {
+  margin: 0 0 24px;
+  color: #182f2a;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.item span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.item strong {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.total {
+  background: #f6f7f3;
+  color: #182f2a;
+}
+
+.wins {
+  background: #e5f2e9;
+  color: #165843;
+}
+
+.losses {
+  background: #faf0ed;
+  color: #a75050;
+}
+
+.draws {
+  background: #f0f2f1;
+  color: #60716b;
+}
+
+.rate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rate strong {
+  color: #165843;
+  font-size: 24px;
+}
+
+.progress {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  height: 14px;
+  border-radius: 20px;
+  background: #edf0ed;
+}
+
+.winBar {
+  background: #165843;
+}
+
+.lossBar {
+  background: #b87878;
+}
+
+.drawBar {
+  background: #b9c5be;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 16px;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #60716b;
+  font-size: 13px;
+}
+
+.legend i {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.empty {
+  margin: 20px 0 0;
+  color: #60716b;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (width <= 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+@media (width <= 480px) {
+  .card {
+    padding: 16px;
+  }
+
+  .grid {
+    gap: 10px;
+  }
+
+  .item {
+    padding: 14px;
+  }
+
+  .item strong {
+    font-size: 26px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .legend {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,289 @@
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  background: #f6f7f3;
+  color: #182f2a;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  text-align: left;
+}
+
+.container {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.title {
+  margin: 0;
+  color: #182f2a;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.card {
+  padding: 28px;
+  border: 1px solid #dce4dd;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.card h2 {
+  margin: 0 0 24px;
+  color: #182f2a;
+  font-size: 22px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #182f2a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #dce4dd;
+  border-radius: 10px;
+  background: #f9faf8;
+  color: #182f2a;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.field input::placeholder {
+  color: #84928b;
+}
+
+.field input:focus {
+  border-color: #165843;
+  outline: 2px solid #c9dfd0;
+  background: #fff;
+}
+
+.field input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.backButton,
+.primaryButton,
+.cancelButton,
+.dangerButton {
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.backButton {
+  align-self: flex-start;
+  padding: 8px 0;
+  background: transparent;
+  color: #165843;
+}
+
+.primaryButton {
+  border-color: #165843;
+  background: #165843;
+  color: #fff;
+}
+
+.cancelButton {
+  border-color: #dce4dd;
+  background: #f6f7f3;
+  color: #182f2a;
+}
+
+.dangerButton {
+  border-color: #a75050;
+  background: #fff;
+  color: #a75050;
+}
+
+.backButton:disabled,
+.primaryButton:disabled,
+.cancelButton:disabled,
+.dangerButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.backButton:focus-visible,
+.primaryButton:focus-visible,
+.cancelButton:focus-visible,
+.dangerButton:focus-visible {
+  outline: 2px solid #165843;
+  outline-offset: 3px;
+}
+
+.backButton:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.primaryButton:hover:not(:disabled) {
+  border-color: #103e30;
+  background: #103e30;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: #e5f2e9;
+}
+
+.dangerButton:hover:not(:disabled) {
+  background: #a75050;
+  color: #fff;
+}
+
+.success,
+.error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.success {
+  background: #e5f2e9;
+  color: #165843;
+}
+
+.error {
+  background: #faf0ed;
+  color: #a75050;
+}
+
+.dangerCard {
+  border-color: #e6c9c9;
+}
+
+.dangerCard h2 {
+  color: #a75050;
+}
+
+.description {
+  margin: 0 0 24px;
+  color: #60716b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.dialog {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 460px;
+  max-height: calc(100% - 32px);
+  padding: 28px;
+  border: 1px solid #dce4dd;
+  border-radius: 20px;
+  background: #fff;
+  color: #182f2a;
+  font-family: inherit;
+  text-align: left;
+}
+
+.dialog::backdrop {
+  background: rgb(24 47 42 / 50%);
+}
+
+.dialog h2 {
+  margin: 0 0 16px;
+  color: #182f2a;
+  font-size: 22px;
+}
+
+.dialog .error {
+  margin-bottom: 16px;
+}
+
+@media (width <= 768px) {
+  .container {
+    gap: 20px;
+    padding: 24px 16px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}
+
+@media (width <= 480px) {
+  .container {
+    gap: 16px;
+    padding: 20px 12px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .card h2 {
+    font-size: 20px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .cancelButton,
+  .dangerButton {
+    width: 100%;
+  }
+
+  .dialog {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field input,
+  .backButton,
+  .primaryButton,
+  .cancelButton,
+  .dangerButton {
+    transition: none;
+  }
+}
