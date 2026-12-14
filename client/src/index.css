@@ -1,62 +1,62 @@
+/* Дизайн-токени Chess Hub: світла тема, темно-зелений акцент, м'ятні підкладки */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgb(170 59 255 / 10%);
-  --accent-border: rgb(170 59 255 / 50%);
-  --social-bg: rgb(244 243 236 / 50%);
-  --shadow: rgb(0 0 0 / 10%) 0 10px 15px -3px, rgb(0 0 0 / 5%) 0 4px 6px -2px;
-  --sans: system-ui, "Segoe UI", roboto, sans-serif;
-  --heading: system-ui, "Segoe UI", roboto, sans-serif;
+  /* Кольори */
+  --color-bg: #f4f5f0;
+  --color-surface: #fff;
+  --color-surface-muted: #f6f7f3;
+  --color-border: #e2e6df;
+  --color-text: #5d6b64;
+  --color-text-strong: #15302a;
+  --color-primary: #17503f;
+  --color-primary-hover: #0f3d30;
+  --color-primary-contrast: #fff;
+  --color-mint: #e3efe7;
+  --color-mint-hover: #d4e7da;
+  --color-mint-border: #c9dfd0;
+  --color-cream: #f3ecd0;
+  --color-danger: #a5453f;
+  --color-danger-bg: #f8ece9;
+  --color-danger-border: #ecc9c4;
+  --color-neutral-bg: #eef0ee;
+
+  /* Форма і тіні */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 1px 2px rgb(21 48 42 / 4%);
+  --shadow-raised: 0 10px 24px -12px rgb(21 48 42 / 25%);
+  --focus-ring: 0 0 0 3px rgb(23 80 63 / 20%);
+
+  /* Розмітка */
+  --content-width: 1180px;
+
+  /* Шрифти */
+  --sans: "Segoe UI", system-ui, roboto, sans-serif;
   --mono: ui-monospace, consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  /* Сумісні псевдоніми старих токенів */
+  --text: var(--color-text);
+  --text-h: var(--color-text-strong);
+  --bg: var(--color-bg);
+  --border: var(--color-border);
+  --accent: var(--color-primary);
+  --accent-bg: var(--color-mint);
+  --accent-border: var(--color-mint-border);
+  --shadow: var(--shadow-raised);
+
+  font: 16px/1.5 var(--sans);
+  color-scheme: light;
+  color: var(--color-text);
+  background: var(--color-bg);
   font-synthesis: none;
   text-rendering: optimizelegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (width <= 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgb(192 132 252 / 15%);
-    --accent-border: rgb(192 132 252 / 50%);
-    --social-bg: rgb(47 48 58 / 50%);
-    --shadow:
-      rgb(0 0 0 / 40%) 0 10px 15px -3px, rgb(0 0 0 / 25%) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -64,50 +64,61 @@ body {
   margin: 0;
 }
 
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-text-strong);
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 
-  @media (width <= 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  @media (width <= 768px) {
+    font-size: 1.75rem;
   }
 }
 
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
 
-  @media (width <= 1024px) {
-    font-size: 20px;
-  }
+h3 {
+  font-size: 1.125rem;
 }
 
 p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+a {
+  color: var(--color-primary);
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--color-text-strong);
+  background: var(--color-surface-muted);
 }
