@@ -1,0 +1,246 @@
+.page {
+  width: 100%;
+  color: var(--color-text-strong);
+  text-align: left;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.userCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+
+.userInfo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  place-items: center;
+  border: 2px solid var(--color-mint-border);
+  border-radius: 50%;
+  background: var(--color-mint);
+  color: var(--color-primary);
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.userDetails h2 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 26px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.email {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.date {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.settingsButton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-mint);
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.settingsButton span {
+  font-size: 20px;
+}
+
+.settingsButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message {
+  padding: 40px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.message h2 {
+  margin: 0 0 12px;
+  color: var(--color-text-strong);
+  font-size: 22px;
+}
+
+.returnLink {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.returnLink:hover {
+  text-decoration: underline;
+}
+
+.settingsButton:focus-visible,
+.returnLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.settingsButton:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.historyError {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 16px auto;
+  padding: 24px;
+  color: var(--color-danger);
+  text-align: center;
+}
+
+.historyError p {
+  margin: 0;
+}
+
+.historyError button {
+  padding: 10px 20px;
+  border: 1px solid var(--color-primary);
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  font: inherit;
+  cursor: pointer;
+}
+
+.historyError button:hover {
+  background: var(--color-primary-hover);
+}
+
+.historyError button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (width <= 768px) {
+  .container {
+    gap: 20px;
+  }
+
+  .userCard {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .settingsButton {
+    width: 100%;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}
+
+@media (width <= 480px) {
+  .container {
+    gap: 16px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .userCard {
+    padding: 16px;
+  }
+
+  .userInfo {
+    gap: 14px;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 28px;
+  }
+
+  .userDetails h2 {
+    font-size: 20px;
+  }
+
+  .email {
+    font-size: 13px;
+  }
+
+  .date {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settingsButton {
+    transition: none;
+  }
+}

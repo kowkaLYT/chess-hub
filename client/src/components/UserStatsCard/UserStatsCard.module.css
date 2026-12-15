@@ -1,0 +1,164 @@
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+  font-family: var(--sans);
+  text-align: left;
+}
+
+.title {
+  margin: 0 0 24px;
+  color: var(--color-text-strong);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+}
+
+.item span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.item strong {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.total {
+  background: var(--color-surface-muted);
+  color: var(--color-text-strong);
+}
+
+.wins {
+  background: var(--color-mint);
+  color: var(--color-primary);
+}
+
+.losses {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.draws {
+  background: var(--color-neutral-bg);
+  color: var(--color-text);
+}
+
+.rate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rate strong {
+  color: var(--color-primary);
+  font-size: 24px;
+}
+
+.progress {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  height: 14px;
+  border-radius: 20px;
+  background: var(--color-neutral-bg);
+}
+
+.winBar {
+  background: var(--color-primary);
+}
+
+.lossBar {
+  background: var(--color-danger);
+}
+
+.drawBar {
+  background: var(--color-text);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 16px;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.legend i {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.empty {
+  margin: 20px 0 0;
+  color: var(--color-text);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (width <= 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+@media (width <= 480px) {
+  .card {
+    padding: 16px;
+  }
+
+  .grid {
+    gap: 10px;
+  }
+
+  .item {
+    padding: 14px;
+  }
+
+  .item strong {
+    font-size: 26px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .legend {
+    flex-direction: column;
+  }
+}
