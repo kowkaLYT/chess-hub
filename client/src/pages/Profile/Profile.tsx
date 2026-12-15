@@ -59,10 +59,7 @@ export default function Profile({
           <>
             <section className={styles.userCard}>
               <div className={styles.userInfo}>
-                <div
-                  className={styles.avatar}
-                  aria-hidden="true"
-                >
+                <div className={styles.avatar} aria-hidden="true">
                   {user.username.charAt(0).toUpperCase()}
                 </div>
 
@@ -70,16 +67,12 @@ export default function Profile({
                   <h2>{user.username}</h2>
 
                   {isOwnProfile && "email" in user && (
-                    <p className={styles.email}>
-                      {user.email}
-                    </p>
+                    <p className={styles.email}>{user.email}</p>
                   )}
 
                   <p className={styles.date}>
                     На платформі з{" "}
-                    {new Date(
-                      user.created_at,
-                    ).toLocaleDateString("uk-UA")}
+                    {new Date(user.created_at).toLocaleDateString("uk-UA")}
                   </p>
                 </div>
               </div>

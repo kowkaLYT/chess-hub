@@ -16,12 +16,5 @@ export default function GamePage() {
     return <Navigate to="/lobby" replace />;
   }
 
-  return (
-    <Game
-      key={gameId}
-      id={gameId}
-      player={user}
-      token={token}
-    />
-  );
+  return <Game key={gameId} id={gameId} player={user} token={token} />;
 }

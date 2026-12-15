@@ -12,9 +12,7 @@ import styles from "./AccountSettings.module.css";
 interface AccountSettingsProps {
   user: UserMeResponse;
   onUpdate: (data: UserUpdateRequest) => Promise<void>;
-  onChangePassword: (
-    data: ChangePasswordRequest,
-  ) => Promise<void>;
+  onChangePassword: (data: ChangePasswordRequest) => Promise<void>;
   onDeactivate: () => Promise<void>;
   onBack: () => void;
 }
@@ -44,18 +42,14 @@ export default function AccountSettings({
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const [profileMessage, setProfileMessage] =
-    useState<Message | null>(null);
+  const [profileMessage, setProfileMessage] = useState<Message | null>(null);
 
-  const [passwordMessage, setPasswordMessage] =
-    useState<Message | null>(null);
+  const [passwordMessage, setPasswordMessage] = useState<Message | null>(null);
 
-  const [deleteMessage, setDeleteMessage] =
-    useState<Message | null>(null);
+  const [deleteMessage, setDeleteMessage] = useState<Message | null>(null);
 
   const [isSaving, setIsSaving] = useState(false);
-  const [isChangingPassword, setIsChangingPassword] =
-    useState(false);
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -84,7 +78,10 @@ export default function AccountSettings({
       return;
     }
 
-    if (trimmedEmail.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    if (
+      trimmedEmail.length > 255 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
+    ) {
       setProfileMessage({
         type: "error",
         text: "Введіть коректну електронну пошту (до 255 символів).",
@@ -132,9 +129,7 @@ export default function AccountSettings({
     }
   }
 
-  async function handlePassword(
-    event: FormEvent<HTMLFormElement>,
-  ) {
+  async function handlePassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isBusy) return;
     setPasswordMessage(null);
@@ -147,7 +142,11 @@ export default function AccountSettings({
       return;
     }
 
-    if ([...newPassword].length < 8 || [...newPassword].length > 128 || [...currentPassword].length > 128) {
+    if (
+      [...newPassword].length < 8 ||
+      [...newPassword].length > 128 ||
+      [...currentPassword].length > 128
+    ) {
       setPasswordMessage({
         type: "error",
         text: "Новий пароль має містити 8–128 символів, поточний — до 128.",
@@ -223,8 +222,7 @@ export default function AccountSettings({
     }
   }
 
-  const isBusy =
-    isSaving || isChangingPassword || isDeleting;
+  const isBusy = isSaving || isChangingPassword || isDeleting;
 
   return (
     <div className={styles.page}>
@@ -238,27 +236,18 @@ export default function AccountSettings({
           ← До профілю
         </button>
 
-        <h1 className={styles.title}>
-          Налаштування акаунта
-        </h1>
+        <h1 className={styles.title}>Налаштування акаунта</h1>
 
         <section className={styles.card}>
           <h2>Особисті дані</h2>
 
-          <form
-            className={styles.form}
-            onSubmit={handleUpdate}
-            noValidate
-          >
+          <form className={styles.form} onSubmit={handleUpdate} noValidate>
             <label className={styles.field}>
               Ім&apos;я користувача
-
               <input
                 type="text"
                 value={username}
-                onChange={(event) =>
-                  setUsername(event.target.value)
-                }
+                onChange={(event) => setUsername(event.target.value)}
                 autoComplete="username"
                 required
                 disabled={isBusy}
@@ -267,13 +256,10 @@ export default function AccountSettings({
 
             <label className={styles.field}>
               Електронна пошта
-
               <input
                 type="email"
                 value={email}
-                onChange={(event) =>
-                  setEmail(event.target.value)
-                }
+                onChange={(event) => setEmail(event.target.value)}
                 autoComplete="email"
                 required
                 disabled={isBusy}
@@ -283,11 +269,7 @@ export default function AccountSettings({
             {profileMessage && (
               <p
                 className={styles[profileMessage.type]}
-                role={
-                  profileMessage.type === "error"
-                    ? "alert"
-                    : "status"
-                }
+                role={profileMessage.type === "error" ? "alert" : "status"}
               >
                 {profileMessage.text}
               </p>
@@ -299,9 +281,7 @@ export default function AccountSettings({
                 className={styles.primaryButton}
                 disabled={isBusy}
               >
-                {isSaving
-                  ? "Збереження..."
-                  : "Зберегти зміни"}
+                {isSaving ? "Збереження..." : "Зберегти зміни"}
               </button>
             </div>
           </form>
@@ -310,20 +290,13 @@ export default function AccountSettings({
         <section className={styles.card}>
           <h2>Зміна пароля</h2>
 
-          <form
-            className={styles.form}
-            onSubmit={handlePassword}
-            noValidate
-          >
+          <form className={styles.form} onSubmit={handlePassword} noValidate>
             <label className={styles.field}>
               Поточний пароль
-
               <input
                 type="password"
                 value={currentPassword}
-                onChange={(event) =>
-                  setCurrentPassword(event.target.value)
-                }
+                onChange={(event) => setCurrentPassword(event.target.value)}
                 placeholder="Введіть поточний пароль"
                 autoComplete="current-password"
                 required
@@ -333,13 +306,10 @@ export default function AccountSettings({
 
             <label className={styles.field}>
               Новий пароль
-
               <input
                 type="password"
                 value={newPassword}
-                onChange={(event) =>
-                  setNewPassword(event.target.value)
-                }
+                onChange={(event) => setNewPassword(event.target.value)}
                 placeholder="Введіть новий пароль"
                 autoComplete="new-password"
                 minLength={8}
@@ -350,13 +320,10 @@ export default function AccountSettings({
 
             <label className={styles.field}>
               Підтвердження нового пароля
-
               <input
                 type="password"
                 value={confirmPassword}
-                onChange={(event) =>
-                  setConfirmPassword(event.target.value)
-                }
+                onChange={(event) => setConfirmPassword(event.target.value)}
                 placeholder="Повторіть новий пароль"
                 autoComplete="new-password"
                 required
@@ -367,11 +334,7 @@ export default function AccountSettings({
             {passwordMessage && (
               <p
                 className={styles[passwordMessage.type]}
-                role={
-                  passwordMessage.type === "error"
-                    ? "alert"
-                    : "status"
-                }
+                role={passwordMessage.type === "error" ? "alert" : "status"}
               >
                 {passwordMessage.text}
               </p>
@@ -383,22 +346,17 @@ export default function AccountSettings({
                 className={styles.primaryButton}
                 disabled={isBusy}
               >
-                {isChangingPassword
-                  ? "Збереження..."
-                  : "Змінити пароль"}
+                {isChangingPassword ? "Збереження..." : "Змінити пароль"}
               </button>
             </div>
           </form>
         </section>
 
-        <section
-          className={`${styles.card} ${styles.dangerCard}`}
-        >
+        <section className={`${styles.card} ${styles.dangerCard}`}>
           <h2>Деактивація акаунта</h2>
 
           <p className={styles.description}>
-            Після деактивації ви більше не зможете
-            користуватися цим акаунтом.
+            Після деактивації ви більше не зможете користуватися цим акаунтом.
           </p>
 
           <div className={styles.actions}>
@@ -426,13 +384,10 @@ export default function AccountSettings({
             }
           }}
         >
-          <h2 id="deactivate-title">
-            Деактивувати акаунт?
-          </h2>
+          <h2 id="deactivate-title">Деактивувати акаунт?</h2>
 
           <p className={styles.description}>
-            Ви впевнені, що хочете деактивувати
-            свій акаунт?
+            Ви впевнені, що хочете деактивувати свій акаунт?
           </p>
 
           {deleteMessage && (
@@ -457,9 +412,7 @@ export default function AccountSettings({
               disabled={isDeleting}
               onClick={handleDeactivate}
             >
-              {isDeleting
-                ? "Деактивація..."
-                : "Підтвердити"}
+              {isDeleting ? "Деактивація..." : "Підтвердити"}
             </button>
           </div>
         </dialog>

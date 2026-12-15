@@ -5,9 +5,7 @@ interface UserStatsCardProps {
   stats: UserStatsResponse;
 }
 
-export default function UserStatsCard({
-  stats,
-}: UserStatsCardProps) {
+export default function UserStatsCard({ stats }: UserStatsCardProps) {
   const total = stats.total_games;
 
   const getPercentage = (value: number) => {
@@ -54,20 +52,14 @@ export default function UserStatsCard({
         role="img"
         aria-label={`Перемоги: ${winsPercent.toFixed(1)}%, поразки: ${lossesPercent.toFixed(1)}%, нічиї: ${drawsPercent.toFixed(1)}%`}
       >
-        <div
-          className={styles.winBar}
-          style={{ width: `${winsPercent}%` }}
-        />
+        <div className={styles.winBar} style={{ width: `${winsPercent}%` }} />
 
         <div
           className={styles.lossBar}
           style={{ width: `${lossesPercent}%` }}
         />
 
-        <div
-          className={styles.drawBar}
-          style={{ width: `${drawsPercent}%` }}
-        />
+        <div className={styles.drawBar} style={{ width: `${drawsPercent}%` }} />
       </div>
 
       <div className={styles.legend}>
@@ -88,9 +80,7 @@ export default function UserStatsCard({
       </div>
 
       {total === 0 && (
-        <p className={styles.empty}>
-          Ви ще не зіграли жодної партії.
-        </p>
+        <p className={styles.empty}>Ви ще не зіграли жодної партії.</p>
       )}
     </section>
   );

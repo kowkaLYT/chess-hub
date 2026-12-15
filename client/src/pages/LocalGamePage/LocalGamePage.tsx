@@ -52,7 +52,9 @@ export function LocalGamePage() {
   const [fen, setFen] = useState<string>(INITIAL_FEN);
   const [isCheck, setIsCheck] = useState<boolean>(false);
   const [movesSan, setMovesSan] = useState<string[]>([]);
-  const [lastMove, setLastMove] = useState<{ from: string; to: string } | null>(null);
+  const [lastMove, setLastMove] = useState<{ from: string; to: string } | null>(
+    null,
+  );
   const [orientation, setOrientation] = useState<PieceColor>("white");
   const [result, setResult] = useState<GameResult | null>(null);
   const [showModal, setShowModal] = useState(false);
@@ -119,7 +121,11 @@ export function LocalGamePage() {
           <div className={styles.turnBadge}>{turnLabel}</div>
 
           <div className={styles.controls}>
-            <button type="button" className={styles.button} onClick={handleFlip}>
+            <button
+              type="button"
+              className={styles.button}
+              onClick={handleFlip}
+            >
               Перевернути дошку
             </button>
             <button
@@ -130,7 +136,11 @@ export function LocalGamePage() {
             >
               Скасувати хід
             </button>
-            <button type="button" className={styles.button} onClick={handleNewGame}>
+            <button
+              type="button"
+              className={styles.button}
+              onClick={handleNewGame}
+            >
               Нова партія
             </button>
           </div>

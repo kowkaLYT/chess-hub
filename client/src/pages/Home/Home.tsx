@@ -5,9 +5,7 @@ interface HomeProps {
   isAuthenticated?: boolean;
 }
 
-export default function Home({
-  isAuthenticated = false,
-}: HomeProps) {
+export default function Home({ isAuthenticated = false }: HomeProps) {
   const profilePath = isAuthenticated ? "/profile" : "/login";
 
   return (
@@ -18,25 +16,16 @@ export default function Home({
           <h1>Головна</h1>
         </div>
 
-        <section
-          className={styles.cards}
-          aria-label="Режими гри"
-        >
+        <section className={styles.cards} aria-label="Режими гри">
           <Link to="/local" className={styles.card}>
             <div className={styles.illustration}>
               <div className={styles.chessboard} />
 
-              <span
-                className={styles.localKnight}
-                aria-hidden="true"
-              >
+              <span className={styles.localKnight} aria-hidden="true">
                 ♞
               </span>
 
-              <span
-                className={styles.localRook}
-                aria-hidden="true"
-              >
+              <span className={styles.localRook} aria-hidden="true">
                 ♜
               </span>
             </div>
@@ -61,35 +50,21 @@ export default function Home({
                 aria-hidden="true"
               >
                 <circle cx="100" cy="100" r="85" />
-                <ellipse
-                  cx="100"
-                  cy="100"
-                  rx="42"
-                  ry="85"
-                />
+                <ellipse cx="100" cy="100" rx="42" ry="85" />
                 <path d="M15 100H185" />
                 <path d="M30 55H170" />
                 <path d="M30 145H170" />
               </svg>
 
-              <span
-                className={styles.onlineKnight}
-                aria-hidden="true"
-              >
+              <span className={styles.onlineKnight} aria-hidden="true">
                 ♞
               </span>
 
-              <span
-                className={styles.star}
-                aria-hidden="true"
-              >
+              <span className={styles.star} aria-hidden="true">
                 ✦
               </span>
 
-              <span
-                className={styles.smallStar}
-                aria-hidden="true"
-              >
+              <span className={styles.smallStar} aria-hidden="true">
                 ✦
               </span>
             </div>

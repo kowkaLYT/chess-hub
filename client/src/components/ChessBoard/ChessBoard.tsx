@@ -1,5 +1,11 @@
-import { useMemo, useState, type PointerEvent } from "react";
-import { Chess, type Color, type Move, type PieceSymbol, type Square } from "chess.js";
+import { useMemo, useRef, useState, type PointerEvent } from "react";
+import {
+  Chess,
+  type Color,
+  type Move,
+  type PieceSymbol,
+  type Square,
+} from "chess.js";
 import { ChessPieceSvg } from "./pieces";
 import styles from "./ChessBoard.module.css";
 
@@ -48,6 +54,8 @@ export function ChessBoard({
     color: Color;
   } | null>(null);
   const [dragState, setDragState] = useState<DragState | null>(null);
+  // Клітинка, яку вибрав останній pointerdown (щоб наступний click її не скинув)
+  const selectedByPointerRef = useRef<Square | null>(null);
 
   const game = useMemo(() => {
     try {
@@ -113,6 +121,13 @@ export function ChessBoard({
   const handleSquareClick = (square: Square) => {
     if (!canInteract || pendingPromotion) return;
 
+    // Клік, що завершує натискання, яке щойно вибрало фігуру, не має знімати вибір
+    if (selectedByPointerRef.current === square) {
+      selectedByPointerRef.current = null;
+      return;
+    }
+    selectedByPointerRef.current = null;
+
     if (selectedSquare === square) {
       setSelectedSquare(null);
       return;
@@ -131,7 +146,10 @@ export function ChessBoard({
     }
   };
 
-  const handlePointerDown = (e: PointerEvent<HTMLDivElement>, square: Square) => {
+  const handlePointerDown = (
+    e: PointerEvent<HTMLDivElement>,
+    square: Square,
+  ) => {
     if (!canInteract || pendingPromotion) return;
     if (e.button !== 0 && e.pointerType === "mouse") return;
 
@@ -139,6 +157,7 @@ export function ChessBoard({
     if (!piece || piece.color !== game.turn()) return;
 
     e.currentTarget.setPointerCapture(e.pointerId);
+    selectedByPointerRef.current = selectedSquare === square ? null : square;
     setSelectedSquare(square);
     setDragState({
       from: square,
@@ -150,7 +169,9 @@ export function ChessBoard({
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!dragState) return;
-    setDragState((prev) => (prev ? { ...prev, x: e.clientX, y: e.clientY } : null));
+    setDragState((prev) =>
+      prev ? { ...prev, x: e.clientX, y: e.clientY } : null,
+    );
   };
 
   const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
@@ -160,8 +181,7 @@ export function ChessBoard({
 
     const elements = document.elementsFromPoint(e.clientX, e.clientY);
     const targetEl = elements.find((el) => el.hasAttribute("data-square")) as
-      | HTMLElement
-      | undefined;
+      HTMLElement | undefined;
     const to = targetEl?.dataset.square as Square | undefined;
 
     if (to && to !== from) {
@@ -188,8 +208,10 @@ export function ChessBoard({
           orderedFiles.map((file, colIndex) => {
             const square = `${file}${rank}` as Square;
             const piece = game.get(square);
-            const isLight = (FILES.indexOf(file) + Number(rank)) % 2 === 1;
-            const isLastMove = lastMove?.from === square || lastMove?.to === square;
+            // a1 — темна клітинка, h1 — світла
+            const isLight = (FILES.indexOf(file) + Number(rank)) % 2 === 0;
+            const isLastMove =
+              lastMove?.from === square || lastMove?.to === square;
             const isSelected = selectedSquare === square;
             const isKingInCheck = checkedKingSquare === square;
             const isLegalTarget = legalTargets.has(square);
@@ -205,7 +227,9 @@ export function ChessBoard({
               .filter(Boolean)
               .join(" ");
 
-            const coordColor = isLight ? styles.coordOnLight : styles.coordOnDark;
+            const coordColor = isLight
+              ? styles.coordOnLight
+              : styles.coordOnDark;
             const pieceClass = isDraggingFromHere
               ? `${styles.piece} ${styles.hiddenPiece}`
               : styles.piece;
@@ -219,18 +243,30 @@ export function ChessBoard({
                 onPointerDown={(e) => handlePointerDown(e, square)}
               >
                 {colIndex === 0 && (
-                  <span className={`${styles.coordRank} ${coordColor}`}>{rank}</span>
+                  <span className={`${styles.coordRank} ${coordColor}`}>
+                    {rank}
+                  </span>
                 )}
                 {rowIndex === 7 && (
-                  <span className={`${styles.coordFile} ${coordColor}`}>{file}</span>
+                  <span className={`${styles.coordFile} ${coordColor}`}>
+                    {file}
+                  </span>
                 )}
 
                 {piece && (
-                  <ChessPieceSvg color={piece.color} type={piece.type} className={pieceClass} />
+                  <ChessPieceSvg
+                    color={piece.color}
+                    type={piece.type}
+                    className={pieceClass}
+                  />
                 )}
 
-                {isLegalTarget && !piece && <span className={styles.legalDot} />}
-                {isLegalTarget && piece && <span className={styles.legalCapture} />}
+                {isLegalTarget && !piece && (
+                  <span className={styles.legalDot} />
+                )}
+                {isLegalTarget && piece && (
+                  <span className={styles.legalCapture} />
+                )}
               </div>
             );
           }),
@@ -242,7 +278,10 @@ export function ChessBoard({
           className={styles.dragGhost}
           style={{ left: dragState.x, top: dragState.y }}
         >
-          <ChessPieceSvg color={dragState.piece.color} type={dragState.piece.type} />
+          <ChessPieceSvg
+            color={dragState.piece.color}
+            type={dragState.piece.type}
+          />
         </div>
       )}
 
@@ -255,7 +294,9 @@ export function ChessBoard({
             className={styles.promotionModal}
             onClick={(e) => e.stopPropagation()}
           >
-            <p className={styles.promotionTitle}>Оберіть фігуру для перетворення</p>
+            <p className={styles.promotionTitle}>
+              Оберіть фігуру для перетворення
+            </p>
             <div className={styles.promotionOptions}>
               {PROMOTION_PIECES.map((promo) => (
                 <button

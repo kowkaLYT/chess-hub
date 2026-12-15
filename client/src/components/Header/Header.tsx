@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { Moon, Sun } from "lucide-react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
+import { useTheme } from "../../hooks/useTheme";
 import styles from "./Header.module.css";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -41,8 +43,37 @@ function LogoutIcon() {
   );
 }
 
+function ThemeToggle({
+  theme,
+  onToggle,
+  className,
+}: {
+  theme: "light" | "dark";
+  onToggle: () => void;
+  className: string;
+}) {
+  const isDark = theme === "dark";
+  const label = isDark ? "Увімкнути світлу тему" : "Увімкнути темну тему";
+  return (
+    <button
+      type="button"
+      className={`${styles.themeToggle} ${className}`}
+      onClick={onToggle}
+      aria-label={label}
+      title={label}
+    >
+      {isDark ? (
+        <Sun className={styles.icon} aria-hidden="true" />
+      ) : (
+        <Moon className={styles.icon} aria-hidden="true" />
+      )}
+    </button>
+  );
+}
+
 export function Header() {
   const { user, status, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -72,16 +103,23 @@ export function Header() {
             Chess Hub
           </Link>
 
-          <button
-            type="button"
-            className={styles.menuToggle}
-            aria-label="Меню"
-            aria-expanded={menuOpen}
-            aria-controls="main-nav"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? "✕" : "☰"}
-          </button>
+          <div className={styles.barActions}>
+            <ThemeToggle
+              theme={theme}
+              onToggle={toggleTheme}
+              className={styles.mobileOnly}
+            />
+            <button
+              type="button"
+              className={styles.menuToggle}
+              aria-label="Меню"
+              aria-expanded={menuOpen}
+              aria-controls="main-nav"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? "✕" : "☰"}
+            </button>
+          </div>
         </div>
 
         <div
@@ -134,6 +172,11 @@ export function Header() {
                 </Link>
               </>
             )}
+            <ThemeToggle
+              theme={theme}
+              onToggle={toggleTheme}
+              className={styles.desktopOnly}
+            />
           </div>
         </div>
       </div>

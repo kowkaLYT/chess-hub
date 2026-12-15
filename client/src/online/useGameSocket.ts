@@ -26,8 +26,7 @@ const heartbeat = 10000;
 
 export function useGameSocket(id: string, token: string) {
   const [match, setMatch] = useState<Match | null>(null);
-  const [connection, setConnection] =
-    useState<Connection>("connecting");
+  const [connection, setConnection] = useState<Connection>("connecting");
   const [fatal, setFatal] = useState("");
   const [notice, setNotice] = useState("");
   const [presence, setPresence] = useState<Presence>({
@@ -37,7 +36,7 @@ export function useGameSocket(id: string, token: string) {
   const [pending, setPending] = useState(false);
 
   const socket = useRef<WebSocket | null>(null);
-  
+
   useEffect(() => {
     let stopped = false;
     let attempt = 0;
@@ -70,13 +69,9 @@ export function useGameSocket(id: string, token: string) {
         return;
       }
 
-      const url = new URL(
-        "/ws/games/" + encodeURIComponent(id),
-        location.href,
-      );
+      const url = new URL("/ws/games/" + encodeURIComponent(id), location.href);
 
-      url.protocol =
-        location.protocol === "https:" ? "wss:" : "ws:";
+      url.protocol = location.protocol === "https:" ? "wss:" : "ws:";
 
       url.searchParams.set("token", accessToken);
 
@@ -121,8 +116,7 @@ export function useGameSocket(id: string, token: string) {
           lastReply = now;
 
           if (pingAt && now - pingAt < 2000) {
-            const estimate =
-              Date.parse(msg.server_time) - (pingAt + now) / 2;
+            const estimate = Date.parse(msg.server_time) - (pingAt + now) / 2;
 
             offset = estimate;
 
@@ -130,8 +124,7 @@ export function useGameSocket(id: string, token: string) {
               (current) =>
                 current && {
                   ...current,
-                  receivedAt:
-                    Date.parse(current.game.server_time) - estimate,
+                  receivedAt: Date.parse(current.game.server_time) - estimate,
                 },
             );
           }
@@ -183,9 +176,7 @@ export function useGameSocket(id: string, token: string) {
         }
 
         const receivedAt =
-          offset === undefined
-            ? now
-            : Date.parse(msg.server_time) - offset;
+          offset === undefined ? now : Date.parse(msg.server_time) - offset;
 
         if ("game" in msg) {
           setMatch({
@@ -230,16 +221,13 @@ export function useGameSocket(id: string, token: string) {
                 ...current,
                 game: {
                   ...current.game,
-                  draw_offered_by:
-                    msg.type === "draw_offered" ? msg.by : null,
+                  draw_offered_by: msg.type === "draw_offered" ? msg.by : null,
                 },
               },
           );
 
           setNotice(
-            msg.type === "draw_declined"
-              ? "Пропозицію нічиєї відхилено."
-              : "",
+            msg.type === "draw_declined" ? "Пропозицію нічиєї відхилено." : "",
           );
         }
       };
@@ -266,8 +254,7 @@ export function useGameSocket(id: string, token: string) {
             }
 
             const success =
-              currentToken !== accessToken ||
-              (await refreshTokens());
+              currentToken !== accessToken || (await refreshTokens());
 
             if (stopped) return;
 
@@ -294,10 +281,7 @@ export function useGameSocket(id: string, token: string) {
         if (closeMessages[code] || code === 1008) {
           setConnection("closed");
 
-          setFatal(
-            closeMessages[code] ??
-              "Некоректний ідентифікатор партії.",
-          );
+          setFatal(closeMessages[code] ?? "Некоректний ідентифікатор партії.");
 
           return;
         }
@@ -312,13 +296,8 @@ export function useGameSocket(id: string, token: string) {
     }
 
     function sync() {
-      if (
-        !document.hidden &&
-        socket.current?.readyState === WebSocket.OPEN
-      ) {
-        socket.current.send(
-          JSON.stringify({ type: "sync" }),
-        );
+      if (!document.hidden && socket.current?.readyState === WebSocket.OPEN) {
+        socket.current.send(JSON.stringify({ type: "sync" }));
       }
     }
 
