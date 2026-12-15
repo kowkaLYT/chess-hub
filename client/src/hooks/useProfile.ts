@@ -36,23 +36,17 @@ function getStatus(error: unknown): number | undefined {
   return undefined;
 }
 
-export function useProfile(
-  api: UsersApi,
-  userId?: string,
-) {
+export function useProfile(api: UsersApi, userId?: string) {
   const isOwnProfile = userId === undefined;
 
-  const [data, setData] =
-    useState<ProfileData>(emptyData);
+  const [data, setData] = useState<ProfileData>(emptyData);
 
   const [offset, setOffset] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
-  const [isHistoryLoading, setIsHistoryLoading] =
-    useState(false);
+  const [isHistoryLoading, setIsHistoryLoading] = useState(false);
 
   const [error, setError] = useState<string | null>(null);
-  const [historyError, setHistoryError] =
-    useState<string | null>(null);
+  const [historyError, setHistoryError] = useState<string | null>(null);
 
   const [revision, setRevision] = useState(0);
 
@@ -67,13 +61,9 @@ export function useProfile(
 
       try {
         const [user, stats] = await Promise.all([
-          userId === undefined
-            ? api.getMe()
-            : api.getUserById(userId),
+          userId === undefined ? api.getMe() : api.getUserById(userId),
 
-          userId === undefined
-            ? api.getMyStats()
-            : api.getUserStats(userId),
+          userId === undefined ? api.getMyStats() : api.getUserStats(userId),
         ]);
 
         if (active) {
@@ -116,11 +106,7 @@ export function useProfile(
         const history =
           userId === undefined
             ? await api.getMyGames(PAGE_SIZE, offset)
-            : await api.getUserGames(
-                userId,
-                PAGE_SIZE,
-                offset,
-              );
+            : await api.getUserGames(userId, PAGE_SIZE, offset);
 
         if (active) {
           setData((previous) => ({
@@ -130,9 +116,7 @@ export function useProfile(
         }
       } catch {
         if (active) {
-          setHistoryError(
-            "Не вдалося завантажити історію партій.",
-          );
+          setHistoryError("Не вдалося завантажити історію партій.");
         }
       } finally {
         if (active) {

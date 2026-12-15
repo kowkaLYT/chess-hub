@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  Navigate,
-  useNavigate,
-  useParams,
-} from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { usersApi } from "../api/users";
 import { useAuth } from "../hooks/useAuth";
 import Profile from "./Profile/ProfilePage";
@@ -53,9 +49,7 @@ export default function UserProfilePage() {
   const navigate = useNavigate();
 
   if (username) {
-    return (
-      <UsernameProfile key={username} username={username} />
-    );
+    return <UsernameProfile key={username} username={username} />;
   }
 
   if (!userId) {

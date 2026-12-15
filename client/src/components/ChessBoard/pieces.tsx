@@ -15,11 +15,7 @@ export function ChessPieceSvg({ color, type, className }: ChessPieceSvgProps) {
   const isWhite = color === "w";
 
   return (
-    <svg
-      viewBox="0 0 45 45"
-      className={className}
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 45 45" className={className} aria-hidden="true">
       <text
         x="22.5"
         y="34"

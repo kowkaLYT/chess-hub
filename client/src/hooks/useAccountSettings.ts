@@ -34,9 +34,7 @@ export function useAccountSettings({
   onUserUpdated,
   onDeactivated,
 }: AccountSettingsOptions) {
-  async function updateProfile(
-    data: UserUpdateRequest,
-  ): Promise<void> {
+  async function updateProfile(data: UserUpdateRequest): Promise<void> {
     let updatedUser: UserMeResponse;
 
     try {
@@ -50,16 +48,12 @@ export function useAccountSettings({
       }
 
       if (getStatus(error) === 422) {
-        throw new Error(
-          "Перевірте правильність введених даних.",
-          { cause: error },
-        );
+        throw new Error("Перевірте правильність введених даних.", {
+          cause: error,
+        });
       }
 
-      throw new Error(
-        "Не вдалося оновити особисті дані.",
-        { cause: error },
-      );
+      throw new Error("Не вдалося оновити особисті дані.", { cause: error });
     }
 
     onUserUpdated(updatedUser);
@@ -67,30 +61,23 @@ export function useAccountSettings({
     await refreshUser();
   }
 
-  async function changePassword(
-    data: ChangePasswordRequest,
-  ): Promise<void> {
+  async function changePassword(data: ChangePasswordRequest): Promise<void> {
     try {
       await api.changePassword(data);
     } catch (error) {
       if (getStatus(error) === 400) {
-        throw new Error(
-          "Перевірте правильність поточного пароля.",
-          { cause: error },
-        );
+        throw new Error("Перевірте правильність поточного пароля.", {
+          cause: error,
+        });
       }
 
       if (getStatus(error) === 422) {
-        throw new Error(
-          "Новий пароль не відповідає вимогам безпеки.",
-          { cause: error },
-        );
+        throw new Error("Новий пароль не відповідає вимогам безпеки.", {
+          cause: error,
+        });
       }
 
-      throw new Error(
-        "Не вдалося змінити пароль.",
-        { cause: error },
-      );
+      throw new Error("Не вдалося змінити пароль.", { cause: error });
     }
   }
 
@@ -98,10 +85,7 @@ export function useAccountSettings({
     try {
       await api.deactivateMe();
     } catch (error) {
-      throw new Error(
-        "Не вдалося деактивувати акаунт.",
-        { cause: error },
-      );
+      throw new Error("Не вдалося деактивувати акаунт.", { cause: error });
     }
 
     try {

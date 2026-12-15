@@ -1,5 +1,3 @@
-import { PagePlaceholder } from "../components/PagePlaceholder/PagePlaceholder";
+import { LocalGamePage } from "./LocalGamePage/LocalGamePage";
 
-export default function LocalGamePage() {
-  return <PagePlaceholder title="Локальна гра" />;
-}
+export default LocalGamePage;

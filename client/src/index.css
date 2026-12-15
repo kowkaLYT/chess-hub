@@ -1,23 +1,57 @@
-/* Дизайн-токени Chess Hub */
+/* Дизайн-токени Chess Hub.
+   Усі компоненти беруть кольори лише звідси; тема перемикається атрибутом
+   data-theme на <html> (його ставить скрипт в index.html та хук useTheme). */
 :root {
-  /* Кольори */
+  /* Поверхні та текст */
   --color-bg: #f4f5f0;
   --color-surface: #fff;
   --color-surface-muted: #f6f7f3;
   --color-border: #e2e6df;
+  --color-border-strong: #bdccc3;
   --color-text: #5d6b64;
   --color-text-strong: #15302a;
+
+  /* Акцент */
   --color-primary: #17503f;
   --color-primary-hover: #0f3d30;
   --color-primary-contrast: #fff;
   --color-mint: #e3efe7;
   --color-mint-hover: #d4e7da;
   --color-mint-border: #c9dfd0;
-  --color-cream: #f3ecd0;
+  --color-success: #279e67;
+
+  /* Стани */
   --color-danger: #a5453f;
+  --color-danger-hover: #8c3833;
+  --color-danger-contrast: #fff;
   --color-danger-bg: #f8ece9;
   --color-danger-border: #ecc9c4;
+  --color-warning-bg: #fcf1de;
+  --color-warning-text: #6b4e12;
   --color-neutral-bg: #eef0ee;
+  --color-overlay: rgb(12 36 30 / 55%);
+
+  /* Фірмові темно-зелені панелі (логотип, банери, ілюстрації) — однакові в обох темах */
+  --color-brand: #17503f;
+  --color-brand-deep: #144b3c;
+  --color-brand-pattern: #39745f;
+  --color-brand-line: #699581;
+  --color-cream: #f3ecd0;
+  --color-brand-soft: #b5d3bf;
+  --color-brand-text-muted: #d2e7db;
+  --color-brand-spark: #d3e9a3;
+
+  /* Шахівниця — однакова для локальної та онлайн-гри і в обох темах */
+  --board-light: #fff;
+  --board-dark: #000;
+  --board-frame: #222;
+  --board-coord-on-light: #333;
+  --board-coord-on-dark: #eee;
+  --board-last-move: #c4ce73;
+  --board-selected: #f8ce73;
+  --board-check: #fa827a;
+  --board-hint-on-light: rgb(0 0 0 / 40%);
+  --board-hint-on-dark: rgb(255 255 255 / 60%);
 
   /* Форма і тіні */
   --radius-sm: 8px;
@@ -25,6 +59,7 @@
   --radius-lg: 18px;
   --shadow-card: 0 1px 2px rgb(21 48 42 / 4%);
   --shadow-raised: 0 10px 24px -12px rgb(21 48 42 / 25%);
+  --shadow-modal: 0 12px 32px rgb(0 0 0 / 30%);
   --focus-ring: 0 0 0 3px rgb(23 80 63 / 20%);
 
   /* Розмітка */
@@ -43,8 +78,6 @@
   --accent-bg: var(--color-mint);
   --accent-border: var(--color-mint-border);
   --shadow: var(--shadow-raised);
-
-  /* Сумісність із компонентами онлайн-гри */
   --green: var(--color-primary);
   --line: var(--color-border);
   --muted: var(--color-text);
@@ -58,6 +91,40 @@
   text-rendering: optimizelegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Темна тема: ті самі ролі кольорів, світліший зелений акцент для контрасту */
+:root[data-theme="dark"] {
+  --color-bg: #0e1513;
+  --color-surface: #16201c;
+  --color-surface-muted: #1b2723;
+  --color-border: #2a3833;
+  --color-border-strong: #3b4d46;
+  --color-text: #a5b5ad;
+  --color-text-strong: #e7eee9;
+  --color-primary: #5cb08d;
+  --color-primary-hover: #75c3a2;
+  --color-primary-contrast: #0b1d16;
+  --color-mint: #1d3a2f;
+  --color-mint-hover: #24473a;
+  --color-mint-border: #2f5747;
+  --color-success: #4cc38a;
+  --color-danger: #e2857d;
+  --color-danger-hover: #ec9d96;
+  --color-danger-contrast: #1d0e0c;
+  --color-danger-bg: #3a1f1c;
+  --color-danger-border: #5c2e2a;
+  --color-warning-bg: #3a3120;
+  --color-warning-text: #ecd9a8;
+  --color-neutral-bg: #222d29;
+  --color-overlay: rgb(0 0 0 / 65%);
+  --color-brand-deep: #123d31;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-raised: 0 12px 28px -12px rgb(0 0 0 / 60%);
+  --shadow-modal: 0 16px 40px rgb(0 0 0 / 55%);
+  --focus-ring: 0 0 0 3px rgb(92 176 141 / 35%);
+
+  color-scheme: dark;
 }
 
 *,

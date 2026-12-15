@@ -33,18 +33,20 @@ export function ChessBoard({
   const highlights: Record<string, CSSProperties> = {};
   if (lastMove) {
     for (const square of [lastMove.slice(0, 2), lastMove.slice(2, 4)])
-      highlights[square] = { backgroundColor: "#c4ce73" };
+      highlights[square] = { backgroundColor: "var(--board-last-move)" };
   }
   if (check) {
     const king = chess.findPiece({ type: "k", color: chess.turn() })[0];
-    highlights[king] = { backgroundColor: "#fa827a" };
+    highlights[king] = { backgroundColor: "var(--board-check)" };
   }
   const interactive = enabled && !promoting;
   if (selected && interactive) {
-    highlights[selected] = { backgroundColor: "#f8ce73" };
+    highlights[selected] = { backgroundColor: "var(--board-selected)" };
     for (const move of chess.moves({ square: selected, verbose: true })) {
       const marker =
-        chess.squareColor(move.to) === "dark" ? "#ffffff99" : "#00000066";
+        chess.squareColor(move.to) === "dark"
+          ? "var(--board-hint-on-dark)"
+          : "var(--board-hint-on-light)";
       highlights[move.to] = {
         ...highlights[move.to],
         backgroundImage: move.captured
@@ -72,10 +74,10 @@ export function ChessBoard({
           boardOrientation: color,
           allowDragging: interactive,
           allowDrawingArrows: false,
-          lightSquareStyle: { backgroundColor: "#fff" },
-          darkSquareStyle: { backgroundColor: "#000" },
-          lightSquareNotationStyle: { color: "#333" },
-          darkSquareNotationStyle: { color: "#eee" },
+          lightSquareStyle: { backgroundColor: "var(--board-light)" },
+          darkSquareStyle: { backgroundColor: "var(--board-dark)" },
+          lightSquareNotationStyle: { color: "var(--board-coord-on-light)" },
+          darkSquareNotationStyle: { color: "var(--board-coord-on-dark)" },
           squareStyles: highlights,
           canDragPiece: ({ piece }) => piece.pieceType[0] === color[0],
           onSquareClick: ({ square }) => {

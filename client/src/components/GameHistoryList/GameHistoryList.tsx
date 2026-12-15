@@ -75,11 +75,7 @@ export default function GameHistoryList({
             <div className={styles.player}>
               <div
                 className={styles.piece}
-                title={
-                  game.player_color === "white"
-                    ? "Білі"
-                    : "Чорні"
-                }
+                title={game.player_color === "white" ? "Білі" : "Чорні"}
                 aria-hidden="true"
               >
                 {game.player_color === "white" ? "♙" : "♟"}
@@ -87,9 +83,7 @@ export default function GameHistoryList({
 
               <div className={styles.opponent}>
                 {game.opponent_id ? (
-                  <Link
-                    to={`/users/${encodeURIComponent(game.opponent_id)}`}
-                  >
+                  <Link to={`/users/${encodeURIComponent(game.opponent_id)}`}>
                     {game.opponent_username ?? "Гравець"}
                   </Link>
                 ) : (
@@ -97,9 +91,7 @@ export default function GameHistoryList({
                 )}
 
                 <small>
-                  {game.player_color === "white"
-                    ? "Білі"
-                    : "Чорні"}
+                  {game.player_color === "white" ? "Білі" : "Чорні"}
                 </small>
               </div>
             </div>
@@ -107,26 +99,20 @@ export default function GameHistoryList({
             <div className={styles.details}>
               <span>
                 {game.termination_reason
-                  ? reasonLabels[game.termination_reason] ?? "—"
+                  ? (reasonLabels[game.termination_reason] ?? "—")
                   : "—"}
               </span>
 
-              <small>
-                {game.time_control ?? "Без обмежень часу"}
-              </small>
+              <small>{game.time_control ?? "Без обмежень часу"}</small>
             </div>
 
             <div className={styles.result}>
               <span
                 className={`${styles.badge} ${
-                  game.outcome
-                    ? styles[game.outcome]
-                    : styles.unknown
+                  game.outcome ? styles[game.outcome] : styles.unknown
                 }`}
               >
-                {game.outcome
-                  ? outcomeLabels[game.outcome]
-                  : "Невідомо"}
+                {game.outcome ? outcomeLabels[game.outcome] : "Невідомо"}
               </span>
 
               <time dateTime={game.finished_at ?? undefined}>
@@ -138,16 +124,11 @@ export default function GameHistoryList({
       </div>
 
       {totalPages > 1 && (
-        <nav
-          className={styles.pagination}
-          aria-label="Сторінки історії партій"
-        >
+        <nav className={styles.pagination} aria-label="Сторінки історії партій">
           <button
             type="button"
             disabled={offset === 0 || isLoading}
-            onClick={() =>
-              onPageChange(Math.max(0, offset - limit))
-            }
+            onClick={() => onPageChange(Math.max(0, offset - limit))}
             aria-label="Попередня сторінка"
           >
             ←

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
-import { ArrowLeft, Check, Copy, Flag, Handshake, Radio } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft, Check, Copy, Radio } from "lucide-react";
 import { games, messageOf } from "./api";
 import { ChessBoard } from "./ChessBoard";
 import { GameClock } from "./GameClock";
@@ -226,7 +226,6 @@ export function Game({ id, token, player }: Props) {
                       disabled={!canAct || !!game.draw_offered_by}
                       onClick={() => send({ type: "offer_draw" })}
                     >
-                      <Handshake size={18} />
                       {game.draw_offered_by
                         ? "Нічию запропоновано"
                         : "Запропонувати нічию"}
@@ -240,7 +239,6 @@ export function Game({ id, token, player }: Props) {
                         send({ type: "resign" });
                     }}
                   >
-                    <Flag size={17} />
                     Здатися
                   </button>
                 </div>

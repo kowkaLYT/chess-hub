@@ -16,7 +16,7 @@
   margin: 0 auto;
   padding: 0.75rem 1.25rem;
 
-  @media (width <= 768px) {
+  @media (width <= 900px) {
     flex-direction: column;
     gap: 0;
     align-items: stretch;
@@ -51,7 +51,48 @@
   font-size: 1.6rem;
   line-height: 1;
   color: var(--color-cream);
-  background: var(--color-primary);
+  background: var(--color-brand);
+}
+
+.barActions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.themeToggle {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-strong);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+
+  &:hover {
+    border-color: var(--color-mint-border);
+    background: var(--color-mint);
+  }
+}
+
+.mobileOnly {
+  display: none;
+
+  @media (width <= 900px) {
+    display: inline-grid;
+  }
+}
+
+.desktopOnly {
+  @media (width <= 900px) {
+    display: none;
+  }
 }
 
 .menuToggle {
@@ -65,7 +106,7 @@
   background: var(--color-mint);
   cursor: pointer;
 
-  @media (width <= 768px) {
+  @media (width <= 900px) {
     display: grid;
     place-items: center;
   }
@@ -78,7 +119,7 @@
   align-items: center;
   justify-content: flex-end;
 
-  @media (width <= 768px) {
+  @media (width <= 900px) {
     display: none;
     flex-direction: column;
     gap: 1rem;
@@ -88,7 +129,7 @@
 }
 
 .menuOpen {
-  @media (width <= 768px) {
+  @media (width <= 900px) {
     display: flex;
   }
 }
@@ -97,13 +138,14 @@
   display: flex;
   gap: 0.25rem;
 
-  @media (width <= 768px) {
+  @media (width <= 900px) {
     flex-direction: column;
   }
 }
 
 .navLink {
   padding: 0.5rem 0.85rem;
+  white-space: nowrap;
   border-radius: var(--radius-sm);
   font-weight: 500;
   color: var(--color-text-strong);
@@ -130,7 +172,7 @@
   gap: 0.6rem;
   align-items: center;
 
-  @media (width <= 768px) {
+  @media (width <= 900px) {
     flex-wrap: wrap;
     padding-top: 0.75rem;
     border-top: 1px solid var(--color-border);

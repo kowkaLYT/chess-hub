@@ -11,8 +11,7 @@ export function messageOf(error: unknown) {
     : "Немає зв’язку із сервером. Спробуйте ще раз.";
 }
 
-const roomPath = (id: string) =>
-  "/games/" + encodeURIComponent(id);
+const roomPath = (id: string) => "/games/" + encodeURIComponent(id);
 
 export const games = {
   create: (options: CreateGameRequest) =>
@@ -36,12 +35,9 @@ export const games = {
     }),
 
   invite: (code: string) =>
-    apiRequest<GameStateResponse>(
-      "/games/join/" + encodeURIComponent(code),
-      {
-        method: "POST",
-      },
-    ),
+    apiRequest<GameStateResponse>("/games/join/" + encodeURIComponent(code), {
+      method: "POST",
+    }),
 
   get: (id: string, signal?: AbortSignal) =>
     apiRequest<GameStateResponse>(roomPath(id), {
@@ -56,14 +52,12 @@ export const games = {
 
 export function joinError(error: unknown) {
   if (error instanceof ApiError) {
-    if (error.status === 400)
-      return "Ви не можете приєднатися до власної гри.";
+    if (error.status === 400) return "Ви не можете приєднатися до власної гри.";
 
     if (error.status === 404)
       return "Кімнату не знайдено. Перевірте запрошення.";
 
-    if (error.status === 409)
-      return "Кімната вже зайнята або гру завершено.";
+    if (error.status === 409) return "Кімната вже зайнята або гру завершено.";
   }
 
   return messageOf(error);

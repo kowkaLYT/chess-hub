@@ -18,15 +18,8 @@ interface ProfilePageProps {
   onDeactivated: () => void;
 }
 
-export default function ProfilePage(
-  props: ProfilePageProps,
-) {
-  return (
-    <ProfileContent
-      key={props.userId ?? "me"}
-      {...props}
-    />
-  );
+export default function ProfilePage(props: ProfilePageProps) {
+  return <ProfileContent key={props.userId ?? "me"} {...props} />;
 }
 
 function ProfileContent({
@@ -36,8 +29,7 @@ function ProfileContent({
   logout,
   onDeactivated,
 }: ProfilePageProps) {
-  const [showSettings, setShowSettings] =
-    useState(false);
+  const [showSettings, setShowSettings] = useState(false);
 
   const profile = useProfile(api, userId);
 
@@ -87,30 +79,18 @@ function ProfileContent({
         isHistoryLoading={profile.isHistoryLoading}
         error={profile.error}
         onPageChange={profile.setOffset}
-        onSettingsClick={
-          profile.isOwnProfile
-            ? openSettings
-            : undefined
-        }
+        onSettingsClick={profile.isOwnProfile ? openSettings : undefined}
       />
 
-      {!profile.isLoading &&
-        !profile.error &&
-        profile.historyError && (
-          <div
-            className={styles.historyError}
-            role="alert"
-          >
-            <p>{profile.historyError}</p>
+      {!profile.isLoading && !profile.error && profile.historyError && (
+        <div className={styles.historyError} role="alert">
+          <p>{profile.historyError}</p>
 
-            <button
-              type="button"
-              onClick={profile.reload}
-            >
-              Спробувати ще раз
-            </button>
-          </div>
-        )}
+          <button type="button" onClick={profile.reload}>
+            Спробувати ще раз
+          </button>
+        </div>
+      )}
     </>
   );
 }

@@ -58,10 +58,7 @@ export const usersApi = {
     );
   },
 
-  getMyGames(
-    limit = 10,
-    offset = 0,
-  ): Promise<PaginatedGameHistoryResponse> {
+  getMyGames(limit = 10, offset = 0): Promise<PaginatedGameHistoryResponse> {
     const params = new URLSearchParams({
       limit: String(limit),
       offset: String(offset),
