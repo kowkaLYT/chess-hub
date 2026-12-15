@@ -1,0 +1,747 @@
+.header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.header > div,
+.main {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+
+.header > div,
+.brand,
+.account,
+.intro,
+.code,
+.options,
+.sectionTitle,
+.rooms li,
+.rooms :where(li) > span,
+.rooms nav,
+.player,
+.gameNav,
+.back,
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header > div,
+.intro,
+.gameNav {
+  justify-content: space-between;
+}
+
+.header > div {
+  min-height: 76px;
+}
+
+.brand {
+  font-size: 1.45rem;
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  color: #142f27;
+  white-space: nowrap;
+}
+
+.account {
+  min-width: 0;
+}
+
+.account strong,
+.identity b,
+.player strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header button,
+.main button,
+.dialog button,
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background 0.16s;
+}
+
+.main {
+  padding-bottom: 44px;
+}
+
+.intro {
+  margin: 46px 0 30px;
+}
+
+.kicker {
+  font-size: 0.77rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.kicker span {
+  width: 8px;
+  height: 8px;
+  background: #279e67;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #dceee1;
+}
+
+.intro h1 {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  letter-spacing: -0.05em;
+  margin-top: 6px;
+  line-height: 1.13;
+}
+
+.code {
+  padding: 5px 6px 5px 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+  color: var(--muted);
+}
+
+.code input {
+  min-width: 0;
+  width: 180px;
+  padding: 6px 0;
+  border: none;
+  font-size: 0.94rem;
+}
+
+.code button,
+.secondary {
+  padding: 10px 15px;
+  border-radius: 9px;
+  color: var(--green);
+  background: var(--light);
+  font-size: 0.91rem;
+  white-space: nowrap;
+}
+
+.layout,
+.match {
+  display: grid;
+  grid-template-columns: minmax(365px, 0.87fr) minmax(0, 1.4fr);
+  gap: 24px;
+}
+
+.create,
+.rooms,
+.center,
+.dialog,
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px #163a2706;
+  overflow: hidden;
+}
+
+.banner {
+  background: #144c3e url("/room.svg") right center/auto 100% no-repeat;
+  color: #fff;
+  padding: 31px 26px;
+}
+
+.banner h2 {
+  font-size: 1.65rem;
+  letter-spacing: -0.035em;
+}
+
+.banner p {
+  color: #d2e7db;
+  font-size: 0.93rem;
+  margin-top: 4px;
+}
+
+.settings,
+.form,
+.waiting,
+.actions,
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.settings,
+.panel,
+.form {
+  padding: 26px;
+}
+
+.settings fieldset {
+  border: none;
+  min-width: 0;
+  padding: 0;
+}
+
+.settings legend,
+.form label {
+  font-size: 0.92rem;
+  font-weight: 650;
+  padding: 0;
+}
+
+.settings legend {
+  margin-bottom: 10px;
+}
+
+.options {
+  gap: 7px;
+}
+
+.options button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  flex: 1;
+  min-height: 46px;
+  padding: 6px 4px;
+  font-size: 0.91rem;
+  white-space: nowrap;
+}
+
+.white,
+.black {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #81918b;
+  flex-shrink: 0;
+}
+
+.black {
+  background: #20332e;
+  border-color: #20332e;
+}
+
+.primary,
+.danger {
+  background: var(--green);
+  color: white;
+  min-height: 48px;
+  border-radius: 11px;
+  font-weight: 650;
+  font-size: 1rem;
+}
+
+.primary:hover:not(:disabled) {
+  background: #0b402f;
+}
+
+.danger {
+  background: #fff3ef;
+  color: #a43630;
+}
+
+.danger:hover:not(:disabled) {
+  background: #ffe5dd;
+}
+
+.rooms {
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionTitle {
+  border-bottom: 1px solid var(--line);
+  padding: 21px 24px;
+}
+
+.sectionTitle h2,
+.panel h2,
+.center h2,
+.dialog h2 {
+  font-size: 1.29rem;
+  letter-spacing: -0.03em;
+}
+
+.sectionTitle span {
+  color: var(--green);
+  font-size: 0.84rem;
+  background: var(--light);
+  padding: 3px 9px;
+  border-radius: 15px;
+  font-weight: 650;
+}
+
+.sectionTitle button,
+.account button,
+.rooms :where(nav) button,
+.close {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  margin: auto;
+  text-align: center;
+  padding: 50px 24px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.empty h3 {
+  color: #263e36;
+  font-size: 1.13rem;
+  margin-top: 9px;
+}
+
+.empty svg {
+  width: 76px;
+  height: 76px;
+  padding: 19px;
+  color: #427660;
+  background: var(--light);
+  border-radius: 50%;
+  stroke-width: 1.6;
+}
+
+.rooms ul {
+  padding: 0 22px;
+}
+
+.rooms li {
+  padding: 15px 0;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.identity {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+}
+
+.identity time,
+.player small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.rooms :where(li) > span {
+  width: 66px;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.rooms :where(li) button {
+  min-width: 128px;
+}
+
+.rooms nav {
+  justify-content: center;
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.rooms :where(nav) button {
+  margin: 0;
+}
+
+.center,
+.dialog {
+  width: min(420px, 94%);
+  text-align: center;
+}
+
+.center {
+  margin: 60px auto;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.dialog {
+  color: inherit;
+  padding: 15px;
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: #0c241e77;
+}
+
+.close {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+}
+
+.form label {
+  display: grid;
+  gap: 7px;
+  text-align: left;
+}
+
+.form input,
+.waiting input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #bdccc3;
+  padding: 12px;
+  border-radius: 9px;
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.alert {
+  padding: 15px 20px;
+  border-radius: 12px;
+  background: #fcf1de;
+  margin-bottom: 16px;
+}
+
+.gameNav {
+  margin: 24px 0;
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+
+.match {
+  grid-template-columns: minmax(0, clamp(360px, 100svh - 285px, 660px)) minmax(
+      310px,
+      1fr
+    );
+  justify-content: center;
+  align-items: start;
+  gap: 32px;
+}
+
+.board {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 1px #222;
+  color-scheme: only light;
+  forced-color-adjust: none;
+
+  /* Dark Reader remaps inline square colors and SVG fills independently. */
+  --darkreader-background-ffffff: #fff;
+  --darkreader-background-000000: #000;
+  --darkreader-text-000000: #000;
+  --darkreader-text-ffffff: #fff;
+  --darkreader-text-333333: #333;
+  --darkreader-text-eeeeee: #eee;
+}
+
+.board :where([data-piece^="b"]) svg {
+  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff)
+    drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+}
+
+.promotion {
+  position: absolute;
+  inset: 0;
+  background: #112f2bc9;
+  display: grid;
+  place-content: center center;
+  gap: 7px;
+  z-index: 5;
+}
+
+.promotion strong {
+  color: white;
+}
+
+.promotion button {
+  background: white;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.player {
+  min-height: 60px;
+}
+
+.player strong {
+  max-width: 48%;
+}
+
+.clock {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.clock[data-active="true"] {
+  background: var(--green);
+  color: white;
+}
+
+.panel {
+  margin-top: 60px;
+  gap: 24px;
+}
+
+.panel h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+}
+
+.panel p {
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.waiting,
+.actions {
+  gap: 12px;
+}
+
+.waiting > svg {
+  color: var(--green);
+}
+
+.history {
+  border-block: 1px solid var(--line);
+  padding: 18px 0;
+}
+
+.history h2 {
+  font-size: 1.06rem;
+  margin-bottom: 12px;
+}
+
+.history ol {
+  max-height: 30vh;
+  overflow: auto;
+  list-style: none;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.history li {
+  display: grid;
+  grid-template-columns: 20% 40% 40%;
+  padding: 8px 12px;
+}
+
+.history li:nth-child(odd) {
+  background: #f4f7f3;
+}
+
+.history li span {
+  color: var(--muted);
+}
+
+.actions button {
+  min-height: 44px;
+}
+
+.code button:hover,
+.secondary:hover:not(:disabled) {
+  background: #d2e8d9;
+}
+
+.options button:hover {
+  background: #f3f7f4;
+}
+
+.options button[aria-pressed="true"] {
+  color: var(--green);
+  border-color: #287458;
+  background: var(--light);
+  box-shadow: inset 0 0 0 0.5px #287458;
+}
+
+.options button[title="Без обмежень"] {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.sectionTitle button:hover,
+.account button:hover,
+.rooms nav button:hover,
+.close:hover {
+  background: var(--light);
+}
+
+.rooms li:last-child {
+  border-bottom: none;
+}
+
+@media (width <= 1030px) {
+  .layout {
+    grid-template-columns: minmax(334px, 0.85fr) minmax(0, 1.15fr);
+    gap: 16px;
+  }
+
+  .rooms li {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .identity {
+    flex-basis: 100%;
+  }
+
+  .rooms :where(li) button {
+    margin-left: auto;
+  }
+
+  .settings,
+  .panel {
+    padding: 18px;
+  }
+
+  .match {
+    gap: 16px;
+  }
+}
+
+@media (width <= 810px) {
+  .main {
+    max-width: 620px;
+  }
+
+  .intro {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    margin: 26px 0 20px;
+  }
+
+  .code input {
+    flex: 1;
+  }
+
+  .layout,
+  .match {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    margin: 0;
+  }
+
+  .rooms li {
+    gap: 10px;
+  }
+
+  .identity {
+    flex-basis: auto;
+  }
+
+  .header > div {
+    min-height: 64px;
+  }
+
+  .banner {
+    padding: 23px;
+  }
+}
+
+@media (width <= 570px) {
+  .identity {
+    flex-basis: 100%;
+  }
+
+  .rooms ul {
+    padding: 0 15px;
+  }
+
+  .rooms :where(li) > span {
+    width: 58px;
+  }
+
+  .sectionTitle,
+  .settings {
+    padding: 16px;
+  }
+
+  .options button,
+  .rooms :where(li) button,
+  .code button {
+    font-size: 0.83rem;
+    padding: 8px 6px;
+    gap: 5px;
+  }
+
+  .rooms :where(li) button {
+    min-width: 110px;
+  }
+
+  .form,
+  .center {
+    padding: 22px 10px;
+  }
+
+  .brand {
+    font-size: 1.17rem;
+    gap: 6px;
+  }
+
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .player {
+    gap: 6px;
+  }
+
+  .player strong {
+    max-width: 39%;
+  }
+
+  .gameNav {
+    font-size: 0.83rem;
+  }
+
+  .banner {
+    background-position: right -24px center;
+    padding: 22px 17px;
+  }
+}
+
+@media (width <= 380px) {
+  .options {
+    gap: 4px;
+  }
+
+  .options button {
+    font-size: 0.76rem;
+    padding-inline: 2px;
+  }
+
+  .account > svg {
+    display: none;
+  }
+
+  .rooms li {
+    gap: 6px;
+  }
+
+  .clock {
+    font-size: 1.1rem;
+  }
+}

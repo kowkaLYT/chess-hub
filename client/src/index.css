@@ -1,4 +1,4 @@
-/* Дизайн-токени Chess Hub: світла тема, темно-зелений акцент, м'ятні підкладки */
+/* Дизайн-токени Chess Hub */
 :root {
   /* Кольори */
   --color-bg: #f4f5f0;
@@ -43,6 +43,12 @@
   --accent-bg: var(--color-mint);
   --accent-border: var(--color-mint-border);
   --shadow: var(--shadow-raised);
+
+  /* Сумісність із компонентами онлайн-гри */
+  --green: var(--color-primary);
+  --line: var(--color-border);
+  --muted: var(--color-text);
+  --light: var(--color-mint);
 
   font: 16px/1.5 var(--sans);
   color-scheme: light;
@@ -105,8 +111,14 @@ a {
   color: var(--color-primary);
 }
 
-button {
+button,
+input {
   font: inherit;
+}
+
+button,
+a {
+  touch-action: manipulation;
 }
 
 :focus-visible {
