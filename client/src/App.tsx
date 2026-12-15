@@ -1,81 +1,43 @@
-import { useState, useSyncExternalStore } from "react";
-import {
-  BrowserRouter,
-  Link,
-  Navigate,
-  Route,
-  Routes,
-  useParams,
-} from "react-router";
-import { LogOut, UserRound } from "lucide-react";
-import { currentSession, setSession, subscribe } from "./online/api";
-import { Lobby, Join } from "./online/Lobby";
-import { Game } from "./online/Game";
-import { SignIn } from "./online/SignIn";
-import s from "./online/Online.module.css";
+import { Route, Routes } from "react-router-dom";
+import { AppLayout } from "./components/AppLayout/AppLayout";
+import { GuestRoute } from "./components/GuestRoute";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+import GamePage from "./pages/GamePage";
+import HomePage from "./pages/HomePage";
+import JoinPage from "./pages/JoinPage";
+import LobbyPage from "./pages/LobbyPage";
+import LocalGamePage from "./pages/LocalGamePage";
+import LoginPage from "./pages/LoginPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import ProfilePage from "./pages/ProfilePage";
+import RegisterPage from "./pages/RegisterPage";
+import UserProfilePage from "./pages/UserProfilePage";
 
-function RoomRoute({ invite = false }: { invite?: boolean }) {
-  const { gameId, inviteCode } = useParams();
-  const session = useSyncExternalStore(subscribe, currentSession);
-  if (!session) return <SignIn />;
-  if (invite && inviteCode) return <Join key={inviteCode} code={inviteCode} />;
-  if (gameId)
-    return (
-      <Game
-        key={gameId}
-        id={gameId}
-        player={session.user}
-        token={session.access_token}
-      />
-    );
-  return <Navigate to="/lobby" replace />;
-}
-
-export default function App() {
-  const session = useSyncExternalStore(subscribe, currentSession);
-  const [login, showLogin] = useState(false);
+function App() {
   return (
-    <BrowserRouter>
-      <header className={s.header}>
-        <div>
-          <Link className={s.brand} to="/lobby">
-            <img src="/knight.svg" alt="" width="38" height="38" />
-            Chess Hub
-          </Link>
-          {session ? (
-            <div className={s.account}>
-              <UserRound size={18} />
-              <strong>{session.user.username}</strong>
-              <button
-                title="Вийти"
-                aria-label="Вийти"
-                onClick={() => setSession(null)}
-              >
-                <LogOut size={18} />
-              </button>
-            </div>
-          ) : (
-            <button className={s.secondary} onClick={() => showLogin(true)}>
-              <UserRound size={17} />
-              Увійти
-            </button>
-          )}
-        </div>
-      </header>
-      <main className={s.main}>
-        <Routes>
-          <Route
-            path="/lobby"
-            element={
-              <Lobby user={session?.user} signIn={() => showLogin(true)} />
-            }
-          />
-          <Route path="/join/:inviteCode" element={<RoomRoute invite />} />
-          <Route path="/game/:gameId" element={<RoomRoute />} />
-          <Route path="*" element={<Navigate to="/lobby" replace />} />
-        </Routes>
-      </main>
-      {login && !session && <SignIn close={() => showLogin(false)} />}
-    </BrowserRouter>
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="local" element={<LocalGamePage />} />
+        <Route path="users/:userId" element={<UserProfilePage />} />
+        <Route path="u/:username" element={<UserProfilePage />} />
+
+        <Route element={<GuestRoute />}>
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="lobby" element={<LobbyPage />} />
+          <Route path="join/:inviteCode" element={<JoinPage />} />
+          <Route path="game/:gameId" element={<GamePage />} />
+          <Route path="profile" element={<ProfilePage />} />
+        </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
+
+export default App;

@@ -1,68 +1,136 @@
+/* Дизайн-токени Chess Hub */
 :root {
-  font-family: "Segoe UI", system-ui, sans-serif;
-  color: #182f2a;
-  background: #f6f7f3;
+  /* Кольори */
+  --color-bg: #f4f5f0;
+  --color-surface: #fff;
+  --color-surface-muted: #f6f7f3;
+  --color-border: #e2e6df;
+  --color-text: #5d6b64;
+  --color-text-strong: #15302a;
+  --color-primary: #17503f;
+  --color-primary-hover: #0f3d30;
+  --color-primary-contrast: #fff;
+  --color-mint: #e3efe7;
+  --color-mint-hover: #d4e7da;
+  --color-mint-border: #c9dfd0;
+  --color-cream: #f3ecd0;
+  --color-danger: #a5453f;
+  --color-danger-bg: #f8ece9;
+  --color-danger-border: #ecc9c4;
+  --color-neutral-bg: #eef0ee;
 
-  --green: #165843;
-  --line: #dce4dd;
-  --muted: #60716b;
-  --light: #e8f4ec;
+  /* Форма і тіні */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 1px 2px rgb(21 48 42 / 4%);
+  --shadow-raised: 0 10px 24px -12px rgb(21 48 42 / 25%);
+  --focus-ring: 0 0 0 3px rgb(23 80 63 / 20%);
 
+  /* Розмітка */
+  --content-width: 1180px;
+
+  /* Шрифти */
+  --sans: "Segoe UI", system-ui, roboto, sans-serif;
+  --mono: ui-monospace, consolas, monospace;
+
+  /* Сумісні псевдоніми старих токенів */
+  --text: var(--color-text);
+  --text-h: var(--color-text-strong);
+  --bg: var(--color-bg);
+  --border: var(--color-border);
+  --accent: var(--color-primary);
+  --accent-bg: var(--color-mint);
+  --accent-border: var(--color-mint-border);
+  --shadow: var(--shadow-raised);
+
+  /* Сумісність із компонентами онлайн-гри */
+  --green: var(--color-primary);
+  --line: var(--color-border);
+  --muted: var(--color-text);
+  --light: var(--color-mint);
+
+  font: 16px/1.5 var(--sans);
+  color-scheme: light;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-synthesis: none;
+  text-rendering: optimizelegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-body,
+body {
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
 h1,
 h2,
-h3,
-p,
-ul,
-ol,
-fieldset {
+h3 {
   margin: 0;
+  font-weight: 700;
+  color: var(--color-text-strong);
+}
+
+h1 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+
+  @media (width <= 768px) {
+    font-size: 1.75rem;
+  }
+}
+
+h2 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-primary);
 }
 
 button,
 input {
   font: inherit;
-  color: inherit;
 }
 
 button,
 a {
-  cursor: pointer;
   touch-action: manipulation;
 }
 
-button {
-  border: 0;
-  background: none;
-  font-weight: 600;
-  padding: 0;
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
-button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-a {
-  color: var(--green);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-[role="alert"] {
-  color: #973330;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-  outline: 3px solid #469987;
-  outline-offset: 3px;
+code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--color-text-strong);
+  background: var(--color-surface-muted);
 }

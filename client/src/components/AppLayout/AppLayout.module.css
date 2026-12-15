@@ -1,0 +1,20 @@
+.layout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+
+  @media (width <= 768px) {
+    padding: 1.5rem 1rem;
+  }
+}
